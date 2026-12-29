@@ -16,12 +16,12 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); sys.p
 import arena_plan as P
 
 MEM, NB = 16, 16
-G = dict(maxradius=99.0, stagger=1.0, knockdown=2.8)
+G = dict(maxradius=99.0, stagger=1.0, knockdown=2.8, contact=1.0)
 WF = [(x, 1) for x in ("type main en dps damage ap savepen rmin rmax hashit hitdist nburst breset charge keep setup movmod intomelee aim aimcone mount cone aimspeed "
       "arad acone ablast aap asp proj speed0 speed1 flight hitmax hitprec missmin missmax debuff debufft reveal reaction single mask own").split()] + \
      [("eff", 10), ("aeff", 10), ("hit", 3), ("btype", NB), ("bmin", NB), ("bmax", NB), ("bars", NB), ("ex", 17)]
 UF = [(x, 1) for x in ("n nw w0 hp armor save first tag size style specialist vehicle resist codi range rel melee vision run charge chargeadd chargemax chargerange meleeattack combat shootcharge "
-      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
+      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
      [("rad", MEM), ("spc", MEM), ("mass", MEM), ("order", MEM), ("stumble", MEM), ("react", MEM), ("xp", 10), ("lhp", 10), ("ldmg", 10), ("dex", 17)]
 GF = [(k, 1) for k in G]
 TAGS = "None LightInfantry Infantry HeavyInfantry LightVehicle Vehicle HeavyVehicle Monster Hero Structure".split()
@@ -33,7 +33,7 @@ dt = lambda F: np.dtype([(n, "f4") if k == 1 else (n, "f4", (k,)) for n, k in F]
 
 def lib():
     head = "".join("typedef struct { " + " ".join(f"float {n}{'' if k == 1 else f'[{k}]'};" for n, k in F) + f" }} {t};\n" for F, t in ((WF, "W"), (UF, "U"), (GF, "G")))
-    head = f"#define MEM {MEM}\n" + head; so, h = f"{H}/battle.so", f"{H}/layout.h"
+    head = f"#define MEM {MEM}\n" + head; so, h = f"{H}/core.so", f"{H}/layout.h"
     if not os.path.exists(h) or open(h).read() != head: open(h, "w").write(head)
     if not os.path.exists(so) or os.path.getmtime(so) < max(os.path.getmtime(f"{H}/battle.c"), os.path.getmtime(h)):
         subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", "-Wall", "-Wno-unused", "-o", so, f"{H}/battle.c", "-lm"], check=True)
@@ -91,13 +91,14 @@ class Sim:
         for i, a in enumerate(u["Models"] + u["Vehicles"]):
             o = pack["Members"][i] if pack else {}; M += [(self.d["models"][a.get("Model") or a["Vehicle"]], a.get("Model") or a["Vehicle"], o)] * int(o.get("Amount", a["Amount"]))
         M = M[:MEM]; veh = "Vehicle" in M[0][0]["$class"]; over = [s["CombatRangeOverride"] for m, _, _ in M for x in m["Weapons"] if x["Enabled"] and x["InSkirmish"] for s in [self.d["weapons"][x["Weapon"]]] if s["CombatRangeOverride"] >= 0]
+        off = {w for x in u.get("StartAbilities") or {} for q in self.d["abilities"].get(x, {}).get("OnRegisterAbilityActions") or [] if q["$type"] == "SetWeaponsEnabledActionConfigData" and q["Disable"] for w in q["WeaponsToEnable"]}
         u["_range"] = min(over) if over else u["RangedCombatRange"]; groups = {}; ws = []
         for k, (m, name, o) in enumerate(M):
             left = list(o.get("Weapons") or [])
             for x in m["Weapons"]:
                 ov = next((q for q in left if q["DonorWeapon"] == x["Weapon"]), None)
                 if ov: left.remove(ov)
-                if not (x["Enabled"] and x["InSkirmish"]): continue
+                if not (x["Enabled"] and x["InSkirmish"]) or x["Weapon"] in off: continue
                 w = self.weapon(u, x["Weapon"], x, veh, ov or {})
                 if w is None: continue
                 own = k if veh and not w["type"] else -1; key = (x["Weapon"], x["CGuid"]) if x["CanBeSharedWithOtherMembers"] and own < 0 else (x["Weapon"], x["CGuid"], k)
@@ -120,7 +121,7 @@ class Sim:
                     r["chargemax"] = s["MaxRange"]; r["chargeadd"] = sum(q.get("AbsoluteModifier", 0) for b in s["Buffs"] for q in self.d["buffs"][b["Buff"]]["Buffs"] if q["Stat"] == "MotionSpeed")
         else: r["charge"] = m0["ChargeSpeed"] * run / m0["RunSpeed"]; r["chargerange"] = m0["ChargeAttackRange"]; r["meleeattack"] = m0["MeleeAttackRange"]; r["combat"] = m0["CombatSpeed"]; r["shootcharge"] = m0["ShootWhileCharging"]
         r["pool"] = sum(m["ArmourOfContempt"] for m, _, _ in M); r["aocloss"] = c["ArmorOfContemptMultiplierPerModelKill"]; r["aockill"] = c.get("ArmorOfContemptMultiplierPerKill", 1) if c["GainArmorOfContemptPerKill"] else 0
-        r["incoming"] = 0.8 if "kastelan" in base else 1; r["meleetaken"] = 0.9 if "sicarian" in base else 1; r["drain"] = 100 if "voiddragon" in base else 0
+        r["incoming"] = 0.8 if "kastelan" in base else 1; r["meleetaken"] = 0.9 if "sicarian" in base else 1; r["mechanical"] = "Flag_Mechanical" in u["GameplayTags"]; r["drain"] = 100 if "voiddragon" in base else 0
         r["hidden"] = c["InvisibleRange"]; r["conceal"] = c["ConcealedRange"]; r["hidmod"] = c["ConcealedIncomingDamageModifier"]; r["noreact"] = u["ReactionImmunity"]
         for k, (m, name, _) in enumerate(M):
             q = self.react.get("md_" + name, {}); r["rad"][k] = 0.5 * math.hypot(m["BodyLength"], m["BodyWidth"]) if veh else m["BodyRadius"]; r["spc"][k] = m["BodyToSpacing"]; r["mass"][k] = m["BodyMass"] or 5; r["order"][k] = m["DeathOrder"]
@@ -142,8 +143,8 @@ class Sim:
         k, off, na = [], [0], []
         for a, b, _ in fights: k += [self.add(u) for u in a + b]; off.append(len(k)); na.append(len(a))
         U, W = np.array(self.U, dt(UF)), np.array(self.W, dt(WF)); g = np.array([tuple(self.g[x] for x, _ in GF)], dt(GF)); p = lambda a: a.ctypes.data_as(ctypes.c_void_p)
-        off, na, k = (np.array(x, np.int32) for x in (off, na, k)); gap = np.array([f[2] for f in fights], "f4"); left, secs, won = np.zeros(len(k), "f4"), np.zeros(len(gap), "f4"), np.zeros(len(gap), "f4")
-        self.L.run(p(U), p(W), p(g), len(gap), p(off), p(na), p(k), p(gap), seeds, threads or int(os.environ.get("THREADS", 10)), p(left), p(secs), p(won))
+        off, na, k = (np.array(x, np.int32) for x in (off, na, k)); gap = np.array([f[2] for f in fights], "f4"); left, self.when, secs, won = np.zeros(len(k), "f4"), np.zeros(len(k), "f4"), np.zeros(len(gap), "f4"), np.zeros(len(gap), "f4")
+        self.L.run(p(U), p(W), p(g), len(gap), p(off), p(na), p(k), p(gap), seeds, threads or int(os.environ.get("THREADS", 10)), p(left), p(secs), p(won), p(self.when))
         return off, left, secs, won
 
 

@@ -29,7 +29,7 @@ typedef struct {
     float x, y, dx, dy, vx, vy, speed, R, ox[MEM], oy[MEM];
     float hp, base, max, pool, pmax, xp, dmg; int lvl;
     int moving, charging, tgt, expl, bind, nbound, incodi, codisince, active[MEM], down[MEM];
-    float ramp, mvx, mvy; int hasmv;
+    float ramp; int died;
     int radium, arc, reveal, vis, killer;
     Wi w[MW];
 } S;
@@ -258,7 +258,11 @@ static void attack(F *f, int a) {
             int v = s->expl >= 0 && f->s[s->expl].n > 0 && hypotf(f->s[s->expl].x - s->x, f->s[s->expl].y - s->y) <= reach(s, &f->s[s->expl]) ? s->expl : wi->poss;
             S *t = &f->s[v]; int n = 0;
             for (int m = 0; m < s->N; m++) if ((wi->mask >> m & 1) && (s->live >> m & 1) && s->active[m] <= f->t && s->down[m] <= f->t) n++;
-            if (n) hurt(f, a, v, -1, w->damage * n * w->eff[(int)t->u->tag] * s->dmg * (s->moving ? w->movmod : 1), w->ap, w->savepen, 1, 0);
+            if (!n) continue;
+            /* every member hits the ordered target, and also the squad it is in contact with if that one attacks this squad */
+            float all = 0; int hit[SQ]; float part[SQ]; int c = 0;
+            for (int o = 0; o < f->n; o++) { S *q = &f->s[o]; if (q->side == s->side || q->n < 1 || !(o == v || (q->incodi && q->bind == a)) || hypotf(q->x - s->x, q->y - s->y) > reach(s, q)) continue; hit[c] = o; part[c++] = q->n; all += q->n; }
+            for (int i = 0; i < c; i++) hurt(f, a, hit[i], -1, w->damage * n * (hit[i] == v ? 1 : f->g->contact * part[i] / all) * w->eff[(int)f->s[hit[i]].u->tag] * s->dmg * (s->moving ? w->movmod : 1), w->ap, w->savepen, 1, 0);
             continue;
         }
         int last = wi->last; wi->last = -1;
@@ -409,7 +413,7 @@ static void deaths(F *f) {
             if (s->u->dex[0] > 0) push(f, a, -1, -1, s->x + s->ox[b], s->y + s->oy[b], s->u->dex, f->t + 2);
             if (s->n > 0) contempt(s, s->max / s->N * s->u->aocloss);
         }
-        if (k) { s->pend = 0; if (s->n > 0) layout(f, s); else { s->hp = 0; if (s->killer >= 0 && f->s[s->killer].n > 0) contempt(&f->s[s->killer], 200 * f->s[s->killer].u->aockill); } }
+        if (k) { s->pend = 0; if (s->n > 0) layout(f, s); else { s->hp = 0; s->died = f->t; if (s->killer >= 0 && f->s[s->killer].n > 0) contempt(&f->s[s->killer], 200 * f->s[s->killer].u->aockill); } }
         if (s->n > 0 && s->lvl < 10 && s->u->xp[s->lvl] > 0 && s->xp >= s->u->xp[s->lvl]) {
             s->xp -= s->u->xp[s->lvl]; float r = s->hp / s->max; s->max = roundf(s->base * (1 + s->u->lhp[s->lvl])); s->hp = ceilf(s->max * r); s->dmg = 1 + s->u->ldmg[s->lvl]; s->lvl++; contempt(s, s->u->lcharge);
         }
@@ -431,7 +435,7 @@ static void add(F *f, const U *u, const W *ws, int side, float x, float y) {
     layout(f, s);
 }
 
-static float fight(const U *us, const W *ws, const G *g, const int *k, int na, int nt, float gap, uint32_t seed, float *left) {
+static float fight(const U *us, const W *ws, const G *g, const int *k, int na, int nt, float gap, uint32_t seed, float *left, float *when) {
     static _Thread_local F ff; F *f = &ff; f->n = f->ne = 0; f->z = 362436069u ^ (seed * 2654435761u); f->w = 521288629u + seed * 40503u; f->g = g;
     for (int i = 0; i < nt; i++) {
         int side = i >= na, j = side ? i - na : i, c = side ? nt - na : na, row = j / 4, in = MIN(4, c - row * 4);
@@ -443,7 +447,7 @@ static float fight(const U *us, const W *ws, const G *g, const int *k, int na, i
         for (int a = 0; a < f->n; a++) if (f->s[a].n > 0) targets(f, a);
         for (int i = 0; i < f->n; i++) { int a = f->t & 1 ? i : f->n - 1 - i; if (f->s[a].n > 0) attack(f, a); }
         for (int i = 0; i < f->ne;) if (f->e[i].t <= f->t) { Ev e = f->e[i]; f->e[i] = f->e[--f->ne]; explode(f, &e); } else i++;
-        for (int a = 0; a < f->n; a++) { S *s = &f->s[a]; if (s->n > 0 && s->u->drain > 0 && f->t % 80 == 0) for (int v = 0; v < f->n; v++) { S *t = &f->s[v]; if (t->side != s->side && t->n > 0 && hypotf(t->x - s->x, t->y - s->y) <= 40) s->hp = MIN(s->max, s->hp + 0.5f * hurt(f, a, v, -1, s->u->drain, 10, 0, 2, 0)); } }
+        for (int a = 0; a < f->n; a++) { S *s = &f->s[a]; if (s->n > 0 && s->u->drain > 0 && f->t % 80 == 0) for (int v = 0; v < f->n; v++) { S *t = &f->s[v]; if (t->side != s->side && t->n > 0 && t->u->mechanical && hypotf(t->x - s->x, t->y - s->y) <= 40) s->hp = MIN(s->max, s->hp + 0.5f * hurt(f, a, v, -1, s->u->drain, 10, 0, 2, 0)); } }
         deaths(f);
         int l[2] = {0, 0}; for (int a = 0; a < f->n; a++) if (f->s[a].n > 0) l[f->s[a].side]++;
         if (!l[0] || !l[1]) break;
@@ -452,20 +456,21 @@ static float fight(const U *us, const W *ws, const G *g, const int *k, int na, i
         bindings(f); spread(f);
     }
     for (int i = 0; i < nt; i++) left[i] += f->s[i].n > 0 ? f->s[i].hp / f->s[i].base : 0;
+    for (int i = 0; i < nt; i++) when[i] += f->s[i].n > 0 ? f->t / 16.f : f->s[i].died / 16.f;
     return f->t / 16.f - 1;
 }
 
 /* all fights, each with several seeds; left: health left per squad as a share of what it began with, mean over the seeds */
-void run(const U *us, const W *ws, const G *g, int nf, const int *off, const int *na, const int *k, const float *gap, int seeds, int threads, float *left, float *secs, float *won) {
+void run(const U *us, const W *ws, const G *g, int nf, const int *off, const int *na, const int *k, const float *gap, int seeds, int threads, float *left, float *secs, float *won, float *when) {
 #pragma omp parallel for schedule(dynamic, 4) num_threads(threads)
     for (int i = 0; i < nf; i++) {
-        int n = off[i + 1] - off[i]; float *l = left + off[i], sum = 0; for (int j = 0; j < n; j++) l[j] = 0;
+        int n = off[i + 1] - off[i]; float *l = left + off[i], sum = 0; for (int j = 0; j < n; j++) l[j] = when[off[i] + j] = 0;
         won[i] = 0;
         for (int s = 0; s < seeds; s++) {
-            float one[SQ] = {0}, a = 0, b = 0; sum += fight(us, ws, g, k + off[i], na[i], n, gap[i], 1 + s + i * 131, one);
+            float one[SQ] = {0}, a = 0, b = 0; sum += fight(us, ws, g, k + off[i], na[i], n, gap[i], 1 + s + i * 131, one, when + off[i]);
             for (int j = 0; j < n; j++) { l[j] += one[j] / seeds; if (j < na[i]) a += one[j]; else b += one[j]; }
             won[i] += (a > 0 && b <= 0 ? 1.f : a <= 0 ? 0.f : 0.5f) / seeds;
         }
-        secs[i] = sum / seeds;
+        secs[i] = sum / seeds; for (int j = 0; j < n; j++) when[off[i] + j] /= seeds;
     }
 }
