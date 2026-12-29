@@ -13,7 +13,6 @@ against each other, measured, and the tools that measure it.
 | Sisters of Battle | **+9** | +8 | +9 | +8 (±7) | +10 | 44 |
 | Tyranids | **+8** | +9 | +7 | +16 (±9) | +17 | 40 |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
-| Imperial Guard (in development, numbers not settled) | **+9** | +14 | +4 | | | |
 | World Eaters | **+6** | +9 | +3 | +14 (±8) | +15 | 40 |
 | Chaos Space Marines | **+6** | +7 | +4 | +10 (±8) | +12 | 41 |
 | Emperor's Children | **+5** | +7 | +4 | +4 (±8) | +2 | 44 |
@@ -27,6 +26,7 @@ against each other, measured, and the tools that measure it.
 | *Adeptus Mechanicus (stock)* | *-0* | *-1* | *+0* | *0, the yardstick* | | |
 | Inquisition | **-1** | +1 | -2 | -7 (±6) | -10 | 96 |
 | Dark Eldar | **-1** | -0 | -2 | -6 (±6) | -5 | 96 |
+| Imperial Guard | **-2** | -2 | -2 | | | |
 | *Necrons (stock)* | *-5* | *-4* | *-6* | *0, the yardstick* | | |
 
 How to read it:
