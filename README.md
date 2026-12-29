@@ -6,7 +6,7 @@ against each other, measured, and the tools that measure it.
 **State: the simulator works, no balance table yet.** `sim/` fights by the game's own combat rules, read out of its code; no number
 is tuned per unit or faction. Checked against 1,275 fights in the real game (`sim/battle.py check`):
 
-- Right winner in 87 % of all fights, 82 % of those with a pack; 69 % of the close ones.
+- Right winner in 86 to 87 % of all fights, 82 % of those with a pack; 69 % of the close ones.
 - For each of the 13 packs the mean result is within 0.05 of the real one (margin: share of its worth an army keeps, minus the enemy's),
   which is less than the chance error of the real fights (0.06 to 0.12).
 - Single fights are still off by 0.31 on average. The simulator's own luck explains 0.08 of that. How much luck the real game has is
