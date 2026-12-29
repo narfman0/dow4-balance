@@ -78,7 +78,7 @@ Fighting in the real game needs the arena mode of dow4-factions (`[Test] Arena=t
 
 **To balance a pack:** clone its repository next to this one, change numbers in its `pack/units.json`, run `battle.py pack <id>`. The game is
 not needed. `$DOW4_PACKS` names another folder of packs. All combat keys of `units.json` count; a pack that uses keys the
-simulator does not know (Imperial Guard at the moment) is left out with a message.
+simulator does not know is left out with a message.
 
 
 Needs Linux, gcc with OpenMP, Python 3 with numpy, and the unit numbers.
