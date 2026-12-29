@@ -1,0 +1,264 @@
+{
+ "g": {
+  "share": 5.136101666750966,
+  "squadradius": 40,
+  "accuracy": 0.5925335374249247,
+  "reach": 5.1966254823448015,
+  "first": 4,
+  "moving": 1,
+  "intomelee": 0.45016389504556464,
+  "jitter": 3.0,
+  "close": 0.9,
+  "retarget": 2.3480913800075607,
+  "overkill": 1,
+  "minperiod": 0.592393196934375,
+  "special": 0.4038508386090807
+ },
+ "u": {
+  "unit_adm_datasmith_standard_default": {
+   "shoot": -0.689025,
+   "melee": -0.03674999999999998,
+   "tough": -0.5710500000000001
+  },
+  "unit_adm_dunecrawler_eradicbeamer_default": {
+   "shoot": -2.2845150000000003,
+   "melee": 0.0,
+   "tough": -1.427685
+  },
+  "unit_adm_electropriest_gauntlets_default": {
+   "shoot": -0.6476850000000001,
+   "melee": 0.26895,
+   "tough": -0.5817749999999999
+  },
+  "unit_adm_ironstrider_cognisauto_default": {
+   "shoot": 0.21675000000000003,
+   "melee": 0.0,
+   "tough": 0.026249999999999996
+  },
+  "unit_adm_kastelan_incencomb_default": {
+   "shoot": -0.17925,
+   "melee": 0.0,
+   "tough": 0.04500000000000001
+  },
+  "unit_adm_katabreach_hvyarcrifle_default": {
+   "shoot": 0.34875,
+   "melee": -0.186315,
+   "tough": -0.345
+  },
+  "unit_adm_katadestroy_gravcannon_default": {
+   "shoot": 0.62175,
+   "melee": 0.24736500000000006,
+   "tough": -0.23174999999999998
+  },
+  "unit_adm_sicarian_blades_default": {
+   "shoot": 0.0,
+   "melee": -0.275625,
+   "tough": -0.075
+  },
+  "unit_adm_skiranger_galvrifle_default": {
+   "shoot": 0.04500000000000001,
+   "melee": 0.028949999999999976,
+   "tough": -0.050624999999999996
+  },
+  "unit_adm_skivanguard_radium_default": {
+   "shoot": 1.032225,
+   "melee": 0.043724999999999986,
+   "tough": 0.310875
+  },
+  "unit_adm_skorpius_ferrumitecannon": {
+   "shoot": 0.7533749999999999,
+   "melee": 0.0,
+   "tough": 0.3
+  },
+  "unit_nec_deathmark_disintegrator_default": {
+   "shoot": 0.32925,
+   "melee": 0.0056250000000000015,
+   "tough": 0.14850000000000002
+  },
+  "unit_nec_destroyerhvylok_exterm_default": {
+   "shoot": 0.86745,
+   "melee": -0.08174999999999999,
+   "tough": -0.5632499999999999
+  },
+  "unit_nec_destroyerskorpekh_blades_default": {
+   "shoot": 0.0,
+   "melee": 0.21824999999999997,
+   "tough": -0.013124999999999998
+  },
+  "unit_nec_doomstalker_standard_default": {
+   "shoot": -0.81675,
+   "melee": 0.0,
+   "tough": 0.026625000000000024
+  },
+  "unit_nec_immortal_gaussblaster_default": {
+   "shoot": 0.417,
+   "melee": -0.33412499999999995,
+   "tough": 0.20249999999999999
+  },
+  "unit_nec_lychguard_hyperphaseswd_default": {
+   "shoot": 0.0,
+   "melee": 0.5632499999999999,
+   "tough": 0.168375
+  },
+  "unit_nec_monolith_gaussfluxarcs_default": {
+   "shoot": -1.197,
+   "melee": 0.0,
+   "tough": 0.02175000000000002
+  },
+  "unit_nec_scarabs_standard_default": {
+   "shoot": 0.0,
+   "melee": -0.05249999999999999,
+   "tough": 0.0
+  },
+  "unit_nec_spyder_claws_default": {
+   "shoot": 0.0,
+   "melee": 0.5817749999999999,
+   "tough": -0.36824999999999997
+  },
+  "unit_nec_tristalker_heatray_default": {
+   "shoot": -0.689025,
+   "melee": -0.373275,
+   "tough": -0.431625
+  },
+  "unit_nec_voiddragon_standard_default": {
+   "shoot": -0.168375,
+   "melee": -0.69,
+   "tough": 0.125625
+  },
+  "unit_nec_warrior_gaussflayer_default": {
+   "shoot": 0.3,
+   "melee": -0.601275,
+   "tough": 0.18712499999999999
+  },
+  "unit_nec_wraith_claws_default": {
+   "shoot": 0.0,
+   "melee": 0.20347499999999996,
+   "tough": 0.149625
+  },
+  "unit_ork_beastboy_choppa_default": {
+   "shoot": 0.10694999999999993,
+   "melee": 0.15337500000000004,
+   "tough": -0.16349999999999998
+  },
+  "unit_ork_bombsquig_standard_default": {
+   "shoot": 0.0,
+   "melee": 0.0,
+   "tough": 0.3435
+  },
+  "unit_ork_choppaboy_choppa_default": {
+   "shoot": 0.10694999999999993,
+   "melee": 0.026625000000000024,
+   "tough": -0.10499999999999998
+  },
+  "unit_ork_deffdread_bigshoota_default": {
+   "shoot": 0.310875,
+   "melee": -0.9064650000000001,
+   "tough": 0.17872500000000002
+  },
+  "unit_ork_deffkopta_rokkit_default": {
+   "shoot": -0.34875,
+   "melee": -0.060375,
+   "tough": -0.689025
+  },
+  "unit_ork_flashgitz_snazzgun_default": {
+   "shoot": 0.408375,
+   "melee": 0.26744999999999997,
+   "tough": -0.495
+  },
+  "unit_ork_gretchin_blasta_default": {
+   "shoot": -0.08902500000000002,
+   "melee": 0.090525,
+   "tough": -0.085875
+  },
+  "unit_ork_gunwagon_kannon_default": {
+   "shoot": -0.495,
+   "melee": 0.0,
+   "tough": 0.1725
+  },
+  "unit_ork_meganob_kustomshoota_default": {
+   "shoot": 0.5379,
+   "melee": -0.10499999999999998,
+   "tough": -0.15
+  },
+  "unit_ork_mekboy_standard_default": {
+   "shoot": -0.47805000000000003,
+   "melee": 0.262365,
+   "tough": 0.7484999999999999
+  },
+  "unit_ork_shootaboy_shoota_default": {
+   "shoot": 0.061875,
+   "melee": -0.12105000000000002,
+   "tough": 0.5985
+  },
+  "unit_ork_squighogboy_standard_default": {
+   "shoot": 0.0,
+   "melee": -0.43552499999999994,
+   "tough": 0.0056250000000000015
+  },
+  "unit_ork_stormboy_choppa_default": {
+   "shoot": 0.018224999999999936,
+   "melee": -0.495,
+   "tough": -0.125625
+  },
+  "unit_spm_asintercessor_chainswd_default": {
+   "shoot": -0.31893000000000005,
+   "melee": 0.07574999999999998,
+   "tough": 0.18787499999999996
+  },
+  "unit_spm_bladeguard_default": {
+   "shoot": 0.03674999999999998,
+   "melee": -0.3435,
+   "tough": 0.20249999999999999
+  },
+  "unit_spm_dreadnoughtrdm_onsgatling_default": {
+   "shoot": 0.39749999999999996,
+   "melee": -0.396525,
+   "tough": 0.3
+  },
+  "unit_spm_eliminator_boltsniper_default": {
+   "shoot": 0.69,
+   "melee": 0.5232749999999999,
+   "tough": 0.275625
+  },
+  "unit_spm_eradic_meltarifle_default": {
+   "shoot": 0.69,
+   "melee": 1.3617750000000002,
+   "tough": 0.39749999999999996
+  },
+  "unit_spm_gladiator_reaper_default": {
+   "shoot": 0.39749999999999996,
+   "melee": 0.0,
+   "tough": 0.10124999999999999
+  },
+  "unit_spm_infiltrat_boltcarbine_default": {
+   "shoot": 0.62175,
+   "melee": 0.47805000000000003,
+   "tough": -0.10499999999999998
+  },
+  "unit_spm_intercessor_boltrifle_default": {
+   "shoot": 0.981525,
+   "melee": 0.18787499999999996,
+   "tough": -0.01837499999999999
+  },
+  "unit_spm_invictor_incendium_default": {
+   "shoot": -1.197,
+   "melee": -0.18299999999999994,
+   "tough": -0.69
+  },
+  "unit_spm_outrider_standard_default": {
+   "shoot": 0.03674999999999998,
+   "melee": 0.18787499999999996,
+   "tough": 0.043125
+  },
+  "unit_spm_repulsorexec_plasmainci_default": {
+   "shoot": -1.197,
+   "melee": 0.0,
+   "tough": -1.032225
+  },
+  "unit_spm_terminator_stormbolter_default": {
+   "shoot": 0.9435,
+   "melee": -0.17872500000000002,
+   "tough": 0.12375
+  }
+ }
+}

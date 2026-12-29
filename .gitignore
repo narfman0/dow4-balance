@@ -1,0 +1,9 @@
+# the game's own code and data: never commit
+private/
+unitcards*.json
+sim_data*.json
+*.c.txt
+# built
+*.so
+__pycache__/
+out/
