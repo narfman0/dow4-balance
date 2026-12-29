@@ -1,0 +1,56 @@
+{
+  "id": "sob",
+  "name": "Sisters of Battle",
+  "value": 27,
+  "donor": "SpaceMarine",
+  "hud": { "sprites": ["SM_HUD_", "SPM_", "SM_UnitBar", "SPM_UnitBar"], "from": [0, 0], "to": 0, "wash": { "to": 350, "sat": 0.5, "val": 0.85 } },
+  "heroes": [
+    {
+      "id": "unit_sob_canoness",
+      "donor": "unit_spm_phoboscptuniq_default",
+      "name": "Canoness",
+      "card": "canoness",
+      "blurb": "Commander of the order (Phobos Captain rules)."
+    },
+    {
+      "id": "unit_sob_confessor",
+      "donor": "unit_spm_chaplainuniq_default",
+      "name": "Confessor",
+      "card": "confessor",
+      "blurb": "Preacher who drives the faithful on (Chaplain rules)."
+    },
+    {
+      "id": "unit_sob_saint",
+      "donor": "unit_spm_chflibruniq_default",
+      "name": "Living Saint",
+      "card": "living_saint",
+      "blurb": "Miracle of the battlefield (Chief Librarian rules)."
+    },
+    {
+      "id": "unit_sob_palatine",
+      "donor": "unit_spm_termcptuniq_default",
+      "name": "Palatine",
+      "card": "palatine",
+      "blurb": "Veteran field commander (Terminator Captain rules)."
+    }
+  ],
+  "resource": {
+    "name": "Faith",
+    "blurb": "Martyrdom and devotion: it grows with every Sister who falls and every shrine you hold.",
+    "donorIncome": false,
+    "income": {
+      "loss": {
+        "model": 0.1,
+        "vehicle": 0.5,
+        "hero": 1.0
+      },
+      "time": {
+        "perStructure": {
+          "hq": 0.18,
+          "researchcenter": 0.28,
+          "redeployment": 0.35
+        }
+      }
+    }
+  }
+}

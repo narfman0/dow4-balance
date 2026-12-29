@@ -7,8 +7,12 @@ Armies are drawn at random from what a faction's buildings sell (no commanders, 
 worth its requisition + POWER x its power (Dominion for Necrons). Budgets are BASE x the donor faction's rate (rates.json,
 made by arena_report.py from stock against stock) x a spread, so that the report can say how much more or less a faction
 needs to be even. Tier early = headquarters and first production building; late = everything.
+Packs are read from their repositories next to this one, or from $DOW4_PACKS.
 """
-import argparse, collections, itertools, json, math, random
+import argparse, collections, itertools, json, math, os, random, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sim"))
+import packs as K
 
 POWER = 5.0
 BASE = 1800.0
@@ -16,8 +20,9 @@ STOCK = {"spm": "SpaceMarine", "ork": "Ork", "adm": "AdeptusMechanicus", "nec": 
 MAX_SQUADS = 14
 
 
-def load(cards):
-    d = json.load(open(cards))
+def load(cards, packs=None):
+    """Units, what each faction sells, donors. The packs come from their own units.json (sim/packs.py), not from the cards."""
+    d = K.cards(json.load(open(cards)), K.find() if packs is None else packs)
     units = {u["id"]: u for u in d["units"]}
     roster = collections.defaultdict(dict)
     for o in d["options"]:

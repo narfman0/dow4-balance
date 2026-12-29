@@ -1,0 +1,56 @@
+{
+  "id": "dae",
+  "name": "Chaos Daemons",
+  "value": 25,
+  "donor": "Ork",
+  "hud": { "sprites": ["ORK_", "OKR_", "WAAAGH"], "from": [10, 70], "to": 355, "sat": 0.95, "val": 0.75 },
+  "heroes": [
+    {
+      "id": "unit_dae_bloodthirster",
+      "donor": "unit_ork_warbossuniq_default",
+      "name": "Bloodthirster",
+      "card": "bloodthirster",
+      "blurb": "Greater daemon of war (Warboss rules)."
+    },
+    {
+      "id": "unit_dae_herald",
+      "donor": "unit_ork_bbossuniq_default",
+      "name": "Herald",
+      "card": "herald",
+      "blurb": "Leads the lesser daemons (Beastboss rules)."
+    },
+    {
+      "id": "unit_dae_changer",
+      "donor": "unit_ork_wurrboyuniq_default",
+      "name": "Lord of Change",
+      "card": "changer",
+      "blurb": "Greater daemon of sorcery (Weirdboy rules)."
+    },
+    {
+      "id": "unit_dae_juggernaut",
+      "donor": "unit_ork_bbosssquiguniq_default",
+      "name": "Herald on Juggernaut",
+      "card": "juggernaut",
+      "blurb": "Mounted herald (Beastboss on Squigosaur rules)."
+    }
+  ],
+  "resource": {
+    "name": "Warp Favour",
+    "blurb": "The gods watch the slaughter: every death your host deals or suffers earns their favour.",
+    "donorIncome": false,
+    "income": {
+      "kill": {
+        "model": 0.09,
+        "vehicle": 0.6,
+        "structure": 0.6,
+        "manable": 0.2,
+        "hero": 1.2
+      },
+      "loss": {
+        "model": 0.09,
+        "vehicle": 0.6,
+        "hero": 1.2
+      }
+    }
+  }
+}

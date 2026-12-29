@@ -68,8 +68,15 @@ def edges(rows, d, a):
     return out, pooled / a
 
 
+def packs(files):
+    """Fights of the real game are priced with the packs as they were then."""
+    real = [os.path.realpath(f).startswith(os.path.dirname(plan.K.FROZEN) + os.sep) for f in files]
+    if any(real) and not all(real): sys.exit("real fights (data/fights) and others in one report: their packs may differ")
+    return plan.K.find(plan.K.FROZEN) if all(real) else None
+
+
 def cmd_rates(cards, ratefile, files):
-    _, roster, donor = plan.load(cards); bad = collections.Counter()
+    _, roster, donor = plan.load(cards, packs(files)); bad = collections.Counter()
     rows = [r for r in read(files, roster, bad) if r["x"] in STOCK and r["y"] in STOCK]
     print("fights", len(rows), "left out", dict(bad)); rates = {}
     for tier in sorted({r["tier"] for r in rows}):
@@ -95,7 +102,7 @@ def phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
 def analyse(cards, ratefile, files):
-    _, roster, donor = plan.load(cards); rates = json.load(open(ratefile)); bad = collections.Counter()
+    _, roster, donor = plan.load(cards, packs(files)); rates = json.load(open(ratefile)); bad = collections.Counter()
     rows = read(files, roster, bad); out = {}
     for tier in sorted({r["tier"] for r in rows}):
         t = [r for r in rows if r["tier"] == tier]; d = offsets(t, donor, rates)

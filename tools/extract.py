@@ -743,41 +743,13 @@ def passives(d, uid):
     return found, direct
 
 
-def pack_unit(c, donor):
-    """what a pack unit changes against its donor, both from the running game (unitcards.json)"""
-    names = {'armor': 'Armor', 'invuln': 'InvulnerabilitySave', 'vision': 'VisionRange', 'range': 'RangedCombatRange', 'meleeSpecialist': 'IsMeleeSpecialist',
-             'style': 'DefaultStyle', 'flying': 'FlyingType', 'hero': 'IsHeroUnit', 'rating': 'Rating', 'tag': 'Combat.Tag'}
-    wn = {'damage': 'Damage', 'blast': 'AreaBlastDamage', 'radius': 'AreaDamageRadius', 'perSec': 'DamagePerSec', 'ap': 'ArmorPenetration',
-          'savePen': 'InvulnerabilitySavePenetration', 'min': 'MinRange', 'max': 'MaxRange', 'cooldown': 'CooldownDuration', 'charge': 'ChargeDuration',
-          'shoot': 'ShootDuration', 'eff': 'DamageEfficiency', 'perMinute': 'DamagePerMinute', 'type': 'Type', 'state': 'EnablingState'}
-    pn = {'impact': 'ImpactDamage', 'blast': 'BlastDamage', 'radius': 'ImpactRadius', 'ap': 'ArmorPenetration'}
-    o = {'Donor': c['donor'], 'Unit': {names[k]: c[k] for k in names if c[k] != donor[k]}, 'Members': []}
-    if len(c['members']) != len(donor['members']):
-        o['$differentMembers'] = True
-    for m, dm in zip(c['members'], donor['members']):
-        x = {'DonorModel': dm['id'], 'Model': m['id'], 'Amount': m['n'], 'MaxHealth': m['hp'], 'Speed': m['speed'], 'Weapons': []}
-        same = len(m['weapons']) == len(dm['weapons'])
-        if m['tag'] != dm['tag']:
-            x['Tag'] = m['tag']
-        for i, w in enumerate(m['weapons']):
-            dw = dm['weapons'][i] if same else {}
-            ch = {wn[k]: w[k] for k in wn if k in w and w[k] != dw.get(k)}
-            p, dp = w.get('projectile'), dw.get('projectile')
-            if p != dp:
-                ch['Projectile'] = {pn[k]: p[k] for k in p if not dp or p[k] != dp[k]} if p else None
-            x['Weapons'].append({'DonorWeapon': dw.get('id'), 'Weapon': w['id'], **ch})
-        o['Members'].append(x)
-    return o
-
-
 def main():
     b = Builder()
     cards = json.load(open(CARDS))
     options = {o['unit'] for o in cards['options'] if re.match(r'bdg_(spm|ork|adm|nec)_', o['building']) and not o['hidden']}
     by = {u['id']: u for u in cards['units']}
-    pack = {o['unit'] for o in cards['options']} - options
-    donors = {u['donor'] for u in cards['units'] if u['donor']}
-    fights = options | {by[p]['donor'] for p in pack if p in by and by[p]['donor']}
+    donors = {u['id'] for u in cards['units'] if not u['donor']}          # every stock unit; the packs come from their own files (sim/packs.py)
+    fights = {o['unit'] for o in cards['options'] if o['unit'] in donors}
     roots = [('UnitData', u) for u in sorted(fights | donors)]
     roots += [('MultipleComponentBasedBuffData', x) for x in ('buff_skirmish', 'buff_nec_scarabified_realm_areabuff',
                                                               'buff_ork_banner_overcharge', 'buff_ork_bbossuniq_waaaghcry')]
@@ -794,7 +766,6 @@ def main():
             o['StartAbilities'] = f
             if direct:
                 o['StartBuffs'] = direct
-    d['packUnits'] = {p: pack_unit(by[p], by[by[p]['donor']]) for p in sorted(pack) if p in by and by[p]['donor'] in by}
     enums = {}
     for n in ('CombatState', 'CombatInteractionType', 'CombatStyle', 'CombatStance', 'WeaponExtensionType', 'WeaponUsageFlags', 'DamageModelTag', 'ModelSize',
               'AffiliationType', 'ShapeType', 'InfluenceLevel', 'ReactionType', 'ForceType', 'StatusEffectType', 'UnitFlyingType', 'IntervalType',

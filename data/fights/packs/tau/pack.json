@@ -1,0 +1,39 @@
+{
+  "id": "tau",
+  "name": "Tau Empire",
+  "value": 28,
+  "donor": "AdeptusMechanicus",
+  "hideEffects": ["NoosphereBuff"],
+  "hud": { "sprites": ["ADM_", "SM_HUD_", "SPM_"], "from": [0, 0], "to": 0, "wash": { "to": 40, "sat": 0.38, "val": 1.25 } },
+  "heroes": [
+    {
+      "id": "unit_tau_commander",
+      "donor": "unit_adm_skimarshaluniq_default",
+      "name": "Tau Commander",
+      "card": "commander",
+      "blurb": "Battlesuit commander of the cadre (Skitarii Marshal rules)."
+    },
+    {
+      "id": "unit_tau_ethereal",
+      "donor": "unit_adm_tchnoarchuniq_default",
+      "name": "Ethereal",
+      "card": "ethereal",
+      "blurb": "Caste leader who steadies the line (Technoarcheologist rules)."
+    }
+  ],
+  "resource": {
+    "name": "Unity",
+    "blurb": "The cadre's network: every Drone Beacon and building in it adds to the Greater Good.",
+    "donorIncome": false,
+    "income": {
+      "time": {
+        "perMinute": 0.1,
+        "perStructure": {
+          "hq": 0.05,
+          "pylon": 0.06,
+          "production": 0.03
+        }
+      }
+    }
+  }
+}
