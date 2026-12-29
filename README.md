@@ -65,7 +65,7 @@ fights in the real game (`sim/battle.py check`):
   sizes and prices of all 215 units the packs share with their donors come out the same.
 - `tools/sim/`: the first simulator, tuned on real fights instead of built from the rules. Beaten, kept for comparison.
 
-Fighting in the real game needs the arena mode of dow4-factions (`tools/arena.sh`, `tools/arena_run.py`; not merged there yet).
+Fighting in the real game needs the arena mode of dow4-factions (`[Test] Arena=true`; README there, "The arena").
 
 ## Use
 
