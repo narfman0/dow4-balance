@@ -45,6 +45,8 @@ def effs(l): e = {x["Tag"]: x["Efficiency"] for x in l or []}; return [e.get(t, 
 
 class Sim:
     def __init__(self, g=None, data=None, cards=None):
+        for f in (data or f"{ROOT}/private/sim_data.json", cards or f"{ROOT}/private/unitcards.json"):
+            if not os.path.exists(f): sys.exit(f"{f} is missing: the game's unit numbers are not in this repository, see README, 'Unit numbers'")
         self.d = json.load(open(data or f"{ROOT}/private/sim_data.json")); self.units, self.roster, self.donor = P.load(cards or f"{ROOT}/private/unitcards.json")
         self.react = self.d.get("reactions") or {}; self.L = lib(); self.g = {**G, **(g or {})}; self.ix = {}; self.U = []; self.W = []
 

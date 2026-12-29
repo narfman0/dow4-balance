@@ -23,11 +23,28 @@ is tuned per unit or faction. Checked against 1,275 fights in the real game (`si
 - `sim/battle.c`, `sim/battle.py`: the simulator; all 1,275 fights eight times over take about ten seconds.
 - `tools/sim/`: the first simulator, tuned on real fights instead of built from the rules. Beaten, kept for comparison.
 
-Fighting in the real game needs the arena mode of dow4-factions (`tools/arena.sh`, `tools/arena_run.py` there).
+Fighting in the real game needs the arena mode of dow4-factions (`tools/arena.sh`, `tools/arena_run.py`; not merged there yet).
+
+## Use
+
+    python3 sim/battle.py check                      # against the real fights, about ten seconds
+    python3 tools/arena_plan.py private/unitcards.json plan.jsonl --pairs all --n 24 --rates data/rates.json
+    python3 sim/battle.py run plan.jsonl out.jsonl   # fight that plan
+    python3 sim/battle.py units                      # what the simulator made of every unit
+
+Needs Linux, gcc with OpenMP, Python 3 with numpy, and the unit numbers.
+
+### Unit numbers
+
+They belong to the game and are not in this repository. Two files in `private/` (ignored by git), both made from your own copy:
+
+- `unitcards.json`: every unit with its price as the running game has it, packs included; written by the arena mode of dow4-factions.
+- `sim_data.json`: weapons, projectiles, abilities and so on from the asset files; written by `tools/extract.py` (what it needs is at its top).
+
+A change to a pack reaches the simulator through a new `unitcards.json` and another run of `tools/extract.py`.
 
 ## What is not here
 
-The game's files and code. The tools read unit numbers from `private/unitcards.json`, which the arena mode writes from your own
-copy of the game, and `private/sim_data.json`, read from its asset files (the script for that is not here yet). Nothing here is made or endorsed by the game's makers.
+The game's files, code and unit tables. Nothing here is made or endorsed by the game's makers.
 
 Not measured: commanders, abilities used by hand, upgrades, economy, map control, retreating and reinforcing.
