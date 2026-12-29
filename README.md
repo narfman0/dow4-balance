@@ -82,6 +82,19 @@ simulator does not know (Imperial Guard at the moment) is left out with a messag
 
 Needs Linux, gcc with OpenMP, Python 3 with numpy, and the unit numbers.
 
+### When a faction changes
+
+1. **Numbers in `units.json`:** run `battle.py pack <id>` before committing the pack; it shows the last commit beside the change.
+2. **A new pack:** the same; a repository beside this one, `../dow4-<name>/pack`, is found by itself.
+3. **A pack is "left out", or a key is "not known":** the plugin can do something the simulator cannot yet. Add the key to `sim/packs.py`
+   the way the plugin's `Units.cs` applies it, and to `add()` in `sim/battle.py` if it changes fighting. The same when the plugin
+   changes how it applies a key.
+4. **After any change to the simulator:** `battle.py check`, before and after.
+5. **The table above:** put the `all`, `early` and `late` of the pack's `now` row in its simulator columns, here and in the README of
+   dow4-factions, and mark its real fights as fought with the old numbers. `tools/pack_table.py` does not do this: it always uses
+   the packs as they were in the real fights.
+6. **After a game patch:** make the two files below again.
+
 ### Unit numbers
 
 They belong to the game and are not in this repository. Two files in `private/` (ignored by git), both made from your own copy:
