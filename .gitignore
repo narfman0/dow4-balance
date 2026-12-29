@@ -7,3 +7,4 @@ sim_data*.json
 *.so
 __pycache__/
 out/
+layout.h
