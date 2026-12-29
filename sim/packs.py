@@ -10,7 +10,9 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FROZEN = ROOT + "/data/fights/packs"
 WORD = {"SpaceMarine": "spm", "Ork": "ork", "AdeptusMechanicus": "adm", "Necron": "nec"}
-KEYS = {"units", "stats", "buildings", "upgrades"}                       # what this file understands of a units.json
+KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers"}   # what this file understands of a units.json
+NOFIGHT = {"icons", "looks", "drop", "useUpgrades"}                      # looks and upgrades: nothing the simulator fights with
+OFFICERS = ("unit_imp_commander", "unit_imp_veteran")                    # join a squad instead of fighting as one: left out of armies, like the heroes
 STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag"}
 F = np.float32
 
@@ -26,11 +28,12 @@ class Pack:
     def __init__(self, folder, units=None):
         """units: text to use instead of the folder's units.json."""
         self.dir = folder; p = loose(open(folder + "/pack.json").read()); self.id, self.name = p["id"], p["name"]; self.donor = WORD.get(p["donor"]); self.di = p.get("donorInfix") or f"_{self.donor}_"
-        u = loose(units if units is not None else open(folder + "/units.json").read()); self.strange = sorted(k for k in u if k not in KEYS and k[0] != "_" and k not in ("icons", "looks"))
+        u = loose(units if units is not None else open(folder + "/units.json").read()); self.strange = sorted(k for k in u if k not in KEYS and k[0] != "_" and k not in NOFIGHT)
         self.units = {}; self.rules = sorted((u.get("stats") or {}).items(), key=lambda x: -len(x[0]))
+        self.use = {k.lower(): v for k, v in (u.get("use") or {}).items()}; self.extra = u.get("extra") or {}; self.offers = u.get("offers") or []   # plugin/Native.cs
         for e in u.get("units") or []: self.units.setdefault(e["donor"], e)
-        for where, e in [(e["id"], e) for e in self.units.values()] + self.rules:
-            bad = [k for k in e if k not in STATS | {"id", "donor", "card"} and k[0] != "_"]
+        for where, e in [(e["id"], e) for e in self.units.values()] + self.rules + list(self.use.items()) + list(self.extra.items()):
+            bad = [k for k in e if k not in STATS | {"id", "donor", "card", "model"} and k[0] != "_"]
             if bad: print(f"{self.id}: {where}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
 
     def spec(self, donor):
@@ -63,36 +66,53 @@ def times(x, m): return round(float(F(x) * F(m)), 4)
 def moved(x, d, hi=99): return min(hi, max(0, x + d))
 
 
-def twin(u, uid, s):
-    """A stock unit card with a pack's numbers."""
-    c = copy.deepcopy(u); c["id"], c["donor"] = uid, u["id"]; dmg, ap = s.get("damage", 1), s.get("ap", 0)
+def scaled(m, s):
+    """One member with a rule's numbers: health, speed, weapons."""
+    m = copy.deepcopy(m); dmg, ap = s.get("damage", 1), s.get("ap", 0); m["hp"] = scale(m["hp"], s.get("hp", 1)); m["speed"] = times(m["speed"], s.get("speed", 1))
+    for w in m["weapons"]:
+        for k in ("damage", "blast", "perSec"):
+            if w.get(k): w[k] = times(w[k], dmg)
+        w["ap"] = moved(w["ap"], ap) if ap else w["ap"]; p = w.get("projectile")
+        if p:
+            for k in ("impact", "blast"): p[k] = times(p[k], dmg)
+            if ap: p["ap"] = moved(p["ap"], ap)
+    return m
+
+
+def twin(u, uid, s, use=None, models=None):
+    """A stock unit card with a pack's numbers. use: the pack's "use" table, models: member cards by id; a member swapped for another
+    faction's model takes that one's numbers and weapons ("stock"), times the table's, and then the unit's own like any other."""
+    c = copy.deepcopy(u); c["id"], c["donor"] = uid, u["id"]
     c["armor"] = moved(u["armor"], s.get("armor", 0), 10); c["invuln"] = s.get("invuln", u["invuln"]); c["meleeSpecialist"] = s.get("melee", u["meleeSpecialist"]); c["tag"] = s.get("tag", u["tag"])
     if "concealed" in s: c["concealed"] = s["concealed"]
     if "aoc" in s: c["aoc"] = s["aoc"]
-    for m in c["members"]:
-        m["hp"] = scale(m["hp"], s.get("hp", 1)); m["speed"] = times(m["speed"], s.get("speed", 1))
-        if m["n"] > 1: m["n"] = max(1, scale(m["n"], s.get("squad", 1)))
-        for w in m["weapons"]:
-            for k in ("damage", "blast", "perSec"):
-                if w.get(k): w[k] = times(w[k], dmg)
-            w["ap"] = moved(w["ap"], ap) if ap else w["ap"]; p = w.get("projectile")
-            if p:
-                for k in ("impact", "blast"): p[k] = times(p[k], dmg)
-                if ap: p["ap"] = moved(p["ap"], ap)
+    for i, m in enumerate(c["members"]):
+        r = (use or {}).get(m["id"].lower())
+        if r: stock = models[r["model"].lower()]; m = {**scaled(stock, r), "n": m["n"], "stock": stock}
+        n = max(1, scale(m["n"], s.get("squad", 1))) if m["n"] > 1 else m["n"]; c["members"][i] = {**scaled(m, s), "n": n}
     return c
 
 
 def cards(d, packs):
     """The unit cards of the running game reduced to the stock factions, with these packs' units and prices added."""
     stock = [u for u in d["units"] if not u["donor"]]; by = {u["id"]: u for u in stock}; opts = [o for o in d["options"] if o["unit"] in by and o["building"].split("_")[1] in WORD.values()]
-    units, options = list(stock), list(opts)
+    units, options = list(stock), list(opts); models = {m["id"].lower(): m for u in stock for m in u["members"]}
     for p in packs.values():
         made = set()
         for o in opts:
             if not o["building"].startswith("bdg" + p.di) or p.di not in o["unit"]: continue
             uid, s = p.spec(o["unit"]); k = s.get("cost", 1)
-            if uid not in made: made.add(uid); units.append(twin(by[o["unit"]], uid, s))
+            if uid not in made: made.add(uid); units.append(twin(by[o["unit"]], uid, s, p.use, models))
             options.append({**o, "building": o["building"].replace(p.di, f"_{p.id}_", 1), "unit": uid, "time": times(o["time"], s.get("time", 1)), "cost": {r: scale(v, k) if k != 1 else v for r, v in o["cost"].items()}})
+        for x in p.offers:                                               # build options of its own: an extra unit, or a twin no building makes
+            e = p.extra.get(x["unit"]); base = by.get(e["donor"] if e else x["unit"]); uid, s = (x["unit"], e) if e else p.spec(x["unit"])
+            if base and base["id"].startswith(OFFICERS): continue
+            if not base: print(f"{p.id}: offers {x['unit']}: no such unit: left out", file=sys.stderr); continue
+            for o in opts:
+                if not o["building"].startswith(x["at"]) or o["unit"] != x["like"]: continue
+                if uid not in made: made.add(uid); units.append({**twin(base, uid, s, p.use, models), "faction": by[o["unit"]]["faction"]})
+                price = dict(zip(("Requisition", "Power"), x["price"])) if x.get("price") else o["cost"]
+                options.append({**o, "building": o["building"].replace(p.di, f"_{p.id}_", 1), "unit": uid, "time": x.get("time") or o["time"], "cost": price})
     return {"units": units, "options": options}
 
 
@@ -105,6 +125,7 @@ def change(c, donor):
     if "aoc" in c: o["Aoc"] = c["aoc"]
     for m, dm in zip(c["members"], donor["members"]):
         x = {"Amount": m["n"], "MaxHealth": m["hp"], "Speed": m["speed"], "Weapons": []}
+        if "stock" in m: dm = m["stock"]; x["Model"] = dm["id"]            # another faction's model in the donor's place
         for w, dw in zip(m["weapons"], dm["weapons"]):
             ch = {wn[k]: w[k] for k in wn if w.get(k) != dw.get(k)}; p, dp = w.get("projectile"), dw.get("projectile")
             if p != dp: ch["Projectile"] = {pn[k]: p[k] for k in pn if p[k] != dp[k]}

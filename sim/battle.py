@@ -17,7 +17,7 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); sys.p
 import arena_plan as P
 import packs as K
 
-MEM, NB = 16, 16
+MEM, NB = 24, 16                                         # 24 members at most: the weapons' member masks travel as floats
 G = dict(maxradius=99.0, stagger=1.0, knockdown=2.8, contact=1.0, mend=1.0, leap=1.0)
 WF = [(x, 1) for x in ("type main en dps damage ap savepen rmin rmax hashit hitdist nburst breset charge keep setup movmod intomelee aim aimcone mount cone aimspeed "
       "arad acone ablast aap asp proj speed0 speed1 flight hitmax hitprec missmin missmax debuff debufft reveal reaction single mask own").split()] + \
@@ -96,7 +96,7 @@ class Sim:
         for k, v in (pack or {}).get("Unit", {}).items(): (c if k.startswith("Combat.") else u)[k.split(".")[-1]] = v
         aoc = (pack or {}).get("Aoc", 1); c["ArmorOfContemptMultiplierPerModelKill"] *= aoc; c["GainArmorOfContemptPerKill"] = c["GainArmorOfContemptPerKill"] and aoc > 0
         for i, a in enumerate(u["Models"] + u["Vehicles"]):
-            o = pack["Members"][i] if pack else {}; M += [(self.d["models"][a.get("Model") or a["Vehicle"]], a.get("Model") or a["Vehicle"], o)] * int(o.get("Amount", a["Amount"]))
+            o = pack["Members"][i] if pack else {}; name = o.get("Model") or a.get("Model") or a["Vehicle"]; M += [(self.d["models"][name], name, o)] * int(o.get("Amount", a["Amount"]))
         M = M[:MEM]; veh = "Vehicle" in M[0][0]["$class"]; over = [s["CombatRangeOverride"] for m, _, _ in M for x in m["Weapons"] if x["Enabled"] and x["InSkirmish"] for s in [self.d["weapons"][x["Weapon"]]] if s["CombatRangeOverride"] >= 0]
         off = {w for x in u.get("StartAbilities") or {} for q in self.d["abilities"].get(x, {}).get("OnRegisterAbilityActions") or [] if q["$type"] == "SetWeaponsEnabledActionConfigData" and q["Disable"] for w in q["WeaponsToEnable"]}
         u["_range"] = min(over) if over else u["RangedCombatRange"]; groups = {}; ws = []
