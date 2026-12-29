@@ -29,7 +29,7 @@ typedef struct {
     float x, y, dx, dy, vx, vy, speed, R, ox[MEM], oy[MEM];
     float hp, base, max, pool, pmax, xp, dmg; int lvl;
     int moving, charging, tgt, expl, bind, nbound, incodi, codisince, active[MEM], down[MEM];
-    float ramp; int died;
+    float ramp; int died, regrow, calm, leap;
     int radium, arc, reveal, vis, killer;
     Wi w[MW];
 } S;
@@ -420,6 +420,37 @@ static void deaths(F *f) {
     }
 }
 
+/* what squads get back by themselves: Necron squads regrow members, their machines repair, anyone heals away from the fight */
+static void mend(F *f) {
+    for (int a = 0; a < f->n; a++) {
+        S *s = &f->s[a]; const U *u = s->u; if (s->n < 1 || s->hp <= 0) continue;
+        if (u->regrow > 0 && f->g->mend > 0) {
+            if (s->n >= s->N) s->regrow = 0;
+            else if (!s->regrow) s->regrow = f->t + (int)(u->regrow * 16);
+            else if (f->t >= s->regrow) {
+                int i = s->n, m = 0; float up = s->max * (i >= s->N - 1 ? 1 : seg(s, i + 1)); if (i == s->N - 2) up = s->max * u->first;
+                while (s->live >> m & 1) m++;
+                s->hp += MAX(0, MIN(up - s->hp, s->max / s->N)); if (s->hp <= seg(s, i) * s->max) s->hp = seg(s, i) * s->max + 1;
+                s->live |= 1u << m; s->n++; s->down[m] = 0; s->active[m] = f->t; layout(f, s); s->regrow = s->n < s->N ? f->t + (int)(u->regrow * 16) : 0;
+            }
+        }
+        if (u->repair > 0 && f->g->mend > 0 && f->t % (int)(u->repairt * 16) == 0) s->hp = MIN(s->max, s->hp + (u->repair < 1 ? u->repair * s->max : u->repair) * s->n / s->N);
+        if (u->calmheal > 0) {
+            int busy = s->incodi; for (int i = 0; i < s->nw && !busy; i++) if (s->w[i].poss >= 0) busy = 1;
+            if (busy) s->calm = f->t;
+            else if (f->t - s->calm > 160) { float top = s->n >= s->N ? s->max : s->max * (s->n == s->N - 1 ? u->first : seg(s, s->n)); if (s->hp < top) s->hp = MIN(top, s->hp + u->calmheal * DT * s->n / s->N); }
+        }
+    }
+}
+
+/* squads that jump at the enemy and blow up */
+static int leap(F *f, int a) {
+    S *s = &f->s[a]; const U *u = s->u; if (u->leap <= 0 || s->expl < 0) return 0;
+    S *t = &f->s[s->expl]; if (t->n < 1) return 0; float d = hypotf(t->x - s->x, t->y - s->y); if (d - t->R > u->leap) return 0;
+    if (f->g->leap > 0) for (int m = 0, k = 0; m < s->N; m++) if (s->live >> m & 1) { int v = candidate(t, s->x, s->y); if (v < 0) break; push(f, a, s->expl, v, t->x + t->ox[v], t->y + t->oy[v], u->dex, f->t + (int)(d / 20 * 16) + 1 + k++ / 3); }
+    s->n = 0; s->live = 0; s->hp = 0; s->died = f->t; return 1;
+}
+
 static void vision(F *f) {
     for (int a = 0; a < f->n; a++) {
         S *s = &f->s[a]; if (s->u->hidden <= 0 && s->u->conceal <= 0) { s->vis = 3; continue; }
@@ -448,11 +479,11 @@ static float fight(const U *us, const W *ws, const G *g, const int *k, int na, i
         for (int i = 0; i < f->n; i++) { int a = f->t & 1 ? i : f->n - 1 - i; if (f->s[a].n > 0) attack(f, a); }
         for (int i = 0; i < f->ne;) if (f->e[i].t <= f->t) { Ev e = f->e[i]; f->e[i] = f->e[--f->ne]; explode(f, &e); } else i++;
         for (int a = 0; a < f->n; a++) { S *s = &f->s[a]; if (s->n > 0 && s->u->drain > 0 && f->t % 80 == 0) for (int v = 0; v < f->n; v++) { S *t = &f->s[v]; if (t->side != s->side && t->n > 0 && t->u->mechanical && hypotf(t->x - s->x, t->y - s->y) <= 40) s->hp = MIN(s->max, s->hp + 0.5f * hurt(f, a, v, -1, s->u->drain, 10, 0, 2, 0)); } }
-        deaths(f);
+        deaths(f); mend(f);
         int l[2] = {0, 0}; for (int a = 0; a < f->n; a++) if (f->s[a].n > 0) l[f->s[a].side]++;
         if (!l[0] || !l[1]) break;
         for (int a = 0; a < f->n; a++) { S *s = &f->s[a]; if (s->expl >= 0 && f->s[s->expl].n < 1) s->expl = -1; if (s->killer >= 0 && f->s[s->killer].n < 1) s->killer = -1; }
-        for (int a = 0; a < f->n; a++) if (f->s[a].n > 0) behave(f, a);
+        for (int a = 0; a < f->n; a++) if (f->s[a].n > 0 && !leap(f, a)) behave(f, a);
         bindings(f); spread(f);
     }
     for (int i = 0; i < nt; i++) left[i] += f->s[i].n > 0 ? f->s[i].hp / f->s[i].base : 0;

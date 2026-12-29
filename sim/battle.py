@@ -16,12 +16,12 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(H); sys.p
 import arena_plan as P
 
 MEM, NB = 16, 16
-G = dict(maxradius=99.0, stagger=1.0, knockdown=2.8, contact=1.0)
+G = dict(maxradius=99.0, stagger=1.0, knockdown=2.8, contact=1.0, mend=1.0, leap=1.0)
 WF = [(x, 1) for x in ("type main en dps damage ap savepen rmin rmax hashit hitdist nburst breset charge keep setup movmod intomelee aim aimcone mount cone aimspeed "
       "arad acone ablast aap asp proj speed0 speed1 flight hitmax hitprec missmin missmax debuff debufft reveal reaction single mask own").split()] + \
      [("eff", 10), ("aeff", 10), ("hit", 3), ("btype", NB), ("bmin", NB), ("bmax", NB), ("bars", NB), ("ex", 17)]
 UF = [(x, 1) for x in ("n nw w0 hp armor save first tag size style specialist vehicle resist codi range rel melee vision run charge chargeadd chargemax chargerange meleeattack combat shootcharge "
-      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
+      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical regrow repair repairt calmheal leap noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
      [("rad", MEM), ("spc", MEM), ("mass", MEM), ("order", MEM), ("stumble", MEM), ("react", MEM), ("xp", 10), ("lhp", 10), ("ldmg", 10), ("dex", 17)]
 GF = [(k, 1) for k in G]
 TAGS = "None LightInfantry Infantry HeavyInfantry LightVehicle Vehicle HeavyVehicle Monster Hero Structure".split()
@@ -122,6 +122,14 @@ class Sim:
         else: r["charge"] = m0["ChargeSpeed"] * run / m0["RunSpeed"]; r["chargerange"] = m0["ChargeAttackRange"]; r["meleeattack"] = m0["MeleeAttackRange"]; r["combat"] = m0["CombatSpeed"]; r["shootcharge"] = m0["ShootWhileCharging"]
         r["pool"] = sum(m["ArmourOfContempt"] for m, _, _ in M); r["aocloss"] = c["ArmorOfContemptMultiplierPerModelKill"]; r["aockill"] = c.get("ArmorOfContemptMultiplierPerKill", 1) if c["GainArmorOfContemptPerKill"] else 0
         r["incoming"] = 0.8 if "kastelan" in base else 1; r["meleetaken"] = 0.9 if "sicarian" in base else 1; r["mechanical"] = "Flag_Mechanical" in u["GameplayTags"]; r["drain"] = 100 if "voiddragon" in base else 0
+        for x in u.get("ButtonAbilities") or []:                     # what a reinforcement ability does unasked; the paid ones do nothing
+            q = self.d["abilities"].get(x) or {}
+            if q.get("AidAbilityType") != "Reinforcement": continue
+            if any(y.get("Ability") == "abi_com_general_unit_heal" for y in q["OnRegisterAbilityActions"]): r["calmheal"] = 10
+            if q["Execution"] != "Passive": continue
+            if q["AidBehaviour"] == "SpawnModels": r["regrow"] = q["SpawnInterval"]
+            elif q["AidBehaviour"] == "RestoreHealth" and q["AidPeriod"] > 0: r["repair"] = q["AidAmount"] or q["ModelBasedAidPercentage"]; r["repairt"] = q["AidPeriod"]
+        r["leap"] = max([self.d["abilities"][x].get("JumpRange", 0) for x in u.get("StartAbilities") or {} if self.d["abilities"].get(x, {}).get("SelfDestructOnCharge")] or [0])
         r["hidden"] = c["InvisibleRange"]; r["conceal"] = c["ConcealedRange"]; r["hidmod"] = c["ConcealedIncomingDamageModifier"]; r["noreact"] = u["ReactionImmunity"]
         for k, (m, name, _) in enumerate(M):
             q = self.react.get("md_" + name, {}); r["rad"][k] = 0.5 * math.hypot(m["BodyLength"], m["BodyWidth"]) if veh else m["BodyRadius"]; r["spc"][k] = m["BodyToSpacing"]; r["mass"][k] = m["BodyMass"] or 5; r["order"][k] = m["DeathOrder"]
