@@ -13,7 +13,6 @@ against each other, measured, and the tools that measure it.
 | Sisters of Battle | **+9** | +8 | +9 | +8 (±7) | +10 | 44 |
 | Tyranids | **+8** | +9 | +7 | +16 (±9) | +17 | 40 |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
-| World Eaters | **+6** | +9 | +3 | +14 (±8) | +15 | 40 |
 | Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), old numbers | +12 | 41 |
 | Emperor's Children (30 December) | **+3** | +3 | +2 | +4 (±8), old numbers | +2 | 44 |
 | Eldar | **+5** | +5 | +5 | +9 (±8) | +7 | 45 |
@@ -23,6 +22,7 @@ against each other, measured, and the tools that measure it.
 | Chaos Daemons | **+3** | +4 | +1 | +3 (±10) | +4 | 38 |
 | Tau Empire | **+2** | +4 | +1 | -3 (±8) | -4 | 46 |
 | *Orks (stock)* | *+2* | *+2* | *+2* | *0, the yardstick* | | |
+| World Eaters (30 December) | **+0** | +1 | -0 | +14 (±8), old numbers | +15 | 40 |
 | *Adeptus Mechanicus (stock)* | *-0* | *-1* | *+0* | *0, the yardstick* | | |
 | Inquisition | **-1** | +1 | -2 | -7 (±6) | -10 | 96 |
 | Dark Eldar | **-1** | -0 | -2 | -6 (±6) | -5 | 96 |
@@ -36,7 +36,8 @@ How to read it:
 - Compare with the stock rows, not with zero: the simulator puts the Space Marines at +3 and the Necrons, which it underrates, at -5.
   Differences under about 5 points mean nothing.
 - So nothing is far off. Sisters, Tyranids and Death Guard are the ones to look at for being too strong, Dark Eldar and Inquisition for
-  being too weak; in the real fights also World Eaters (too strong).
+  being too weak; in the real fights also World Eaters (too strong, with the old numbers:
+  their prices went up on 30 December).
 - "Same money" takes the stock four as level with each other (`data/rates.json`), because their economies differ.
 - Pack against pack is not measured yet. Early = headquarters and first production building, late = everything.
 
