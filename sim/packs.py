@@ -10,9 +10,10 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FROZEN = ROOT + "/data/fights/packs"
 WORD = {"SpaceMarine": "spm", "Ork": "ork", "AdeptusMechanicus": "adm", "Necron": "nec"}
-KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers"}   # what this file understands of a units.json
+KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers", "abilities"}   # what this file understands of a units.json
 NOFIGHT = {"icons", "looks", "drop", "useUpgrades"}                      # looks and upgrades: nothing the simulator fights with
 OFFICERS = ("unit_imp_commander", "unit_imp_veteran")                    # join a squad instead of fighting as one: left out of armies, like the heroes
+ABILITY = {"like", "give", "take", "by", "cooldown", "duration", "radius", "range", "amount", "period", "charges", "damage", "buff", "with", "stack", "without", "auto", "icon"}
 STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag"}
 F = np.float32
 
@@ -32,6 +33,10 @@ class Pack:
         self.units = {}; self.rules = sorted((u.get("stats") or {}).items(), key=lambda x: -len(x[0]))
         self.use = {k.lower(): v for k, v in (u.get("use") or {}).items()}; self.extra = u.get("extra") or {}; self.offers = u.get("offers") or []   # plugin/Native.cs
         for e in u.get("units") or []: self.units.setdefault(e["donor"], e)
+        self.abilities = {k: v for k, v in (u.get("abilities") or {}).items() if k[0] != "_"}      # plugin/Abilities.cs
+        for k, e in self.abilities.items():
+            bad = [x for x in e if x not in ABILITY and x[0] != "_"]
+            if bad: print(f"{self.id}: abilities {k}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
         for where, e in [(e["id"], e) for e in self.units.values()] + self.rules + list(self.use.items()) + list(self.extra.items()):
             bad = [k for k in e if k not in STATS | {"id", "donor", "card", "model"} and k[0] != "_"]
             if bad: print(f"{self.id}: {where}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
@@ -40,6 +45,11 @@ class Pack:
         """(the pack's id, its numbers) for a donor unit: the units entry, else the longest stats rule that fits."""
         if donor in self.units: return self.units[donor]["id"], self.units[donor]
         return donor.replace(self.di, f"_{self.id}_", 1), next((r for k, r in self.rules if donor.startswith(k)), {})
+
+    def given(self, donor):
+        """The abilities of the pack's own that a donor unit's twin has from the start (not those an upgrade brings)."""
+        uid = self.spec(donor)[0]
+        return [{**e, "id": k} for k, e in self.abilities.items() if "like" in e and "by" not in e and any(donor.startswith(x) or uid.startswith(x) for x in e.get("give") or [])]
 
     def committed(self):
         """The same pack as of its last commit, or None if there is none or nothing changed since."""
@@ -102,7 +112,7 @@ def cards(d, packs):
         for o in opts:
             if not o["building"].startswith("bdg" + p.di) or p.di not in o["unit"]: continue
             uid, s = p.spec(o["unit"]); k = s.get("cost", 1)
-            if uid not in made: made.add(uid); units.append(twin(by[o["unit"]], uid, s, p.use, models))
+            if uid not in made: made.add(uid); units.append({**twin(by[o["unit"]], uid, s, p.use, models), "given": p.given(o["unit"])})
             options.append({**o, "building": o["building"].replace(p.di, f"_{p.id}_", 1), "unit": uid, "time": times(o["time"], s.get("time", 1)), "cost": {r: scale(v, k) if k != 1 else v for r, v in o["cost"].items()}})
         for x in p.offers:                                               # build options of its own: an extra unit, or a twin no building makes
             e = p.extra.get(x["unit"]); base = by.get(e["donor"] if e else x["unit"]); uid, s = (x["unit"], e) if e else p.spec(x["unit"])
@@ -110,7 +120,7 @@ def cards(d, packs):
             if not base: print(f"{p.id}: offers {x['unit']}: no such unit: left out", file=sys.stderr); continue
             for o in opts:
                 if not o["building"].startswith(x["at"]) or o["unit"] != x["like"]: continue
-                if uid not in made: made.add(uid); units.append({**twin(base, uid, s, p.use, models), "faction": by[o["unit"]]["faction"]})
+                if uid not in made: made.add(uid); units.append({**twin(base, uid, s, p.use, models), "faction": by[o["unit"]]["faction"], "given": p.given(base["id"])})
                 price = dict(zip(("Requisition", "Power"), x["price"])) if x.get("price") else o["cost"]
                 options.append({**o, "building": o["building"].replace(p.di, f"_{p.id}_", 1), "unit": uid, "time": x.get("time") or o["time"], "cost": price})
     return {"units": units, "options": options}
@@ -123,6 +133,7 @@ def change(c, donor):
     o = {"Donor": donor["id"], "Unit": {names[k]: c[k] for k in names if c[k] != donor[k]}, "Members": []}
     if "concealed" in c: o["Unit"]["Combat.ConcealedRange"] = c["concealed"]
     if "aoc" in c: o["Aoc"] = c["aoc"]
+    if c.get("given"): o["Given"] = c["given"]
     for m, dm in zip(c["members"], donor["members"]):
         x = {"Amount": m["n"], "MaxHealth": m["hp"], "Speed": m["speed"], "Weapons": []}
         if "stock" in m: dm = m["stock"]; x["Model"] = dm["id"]            # another faction's model in the donor's place

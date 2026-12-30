@@ -31,6 +31,7 @@ typedef struct {
     int moving, charging, tgt, expl, bind, nbound, incodi, codisince, active[MEM], down[MEM];
     float ramp; int died, regrow, calm, leap;
     int radium, arc, reveal, vis, killer;
+    float admg, ataken;                                /* what areas of its own side add to the damage it deals and takes */
     Wi w[MW];
 } S;
 
@@ -67,7 +68,7 @@ static float hurt(F *f, int a, int v, int m, float dmg, float ap, float sp, int 
     if (sv > 0) { if (roll) { if (sv > rnd(f)) return 0; } else sm = 1 - sv; }
     float arm = u->armor - (s->radium > f->t ? 1 : 0) - (s->arc > f->t ? 5 : 0);
     float red = CL(MAX(0, arm - MAX(0, ap)) * 0.08f);
-    k *= MIN(sm, 1 - red) * u->incoming * (s->vis < 3 ? 1 + u->hidmod : 1);
+    k *= MIN(sm, 1 - red) * u->incoming * (1 + s->ataken) * (s->vis < 3 ? 1 + u->hidmod : 1);
     float d = dmg * MAX(k, 0.1f), got = 0, lim = 0;
     if (m >= 0) { int n = s->n - __builtin_popcount(s->pend); if (n >= 1) lim = s->max * seg(s, n - 1); }
     if (s->pool > 0) { float p = MIN(s->pool, d); s->pool -= p; d -= p; got += p; }
@@ -178,7 +179,7 @@ static void fire(F *f, int a, Wi *wi, int n, int bars) {
                 push(f, a, v, miss ? -1 : m, ex, ey, w->ex, f->t + MAX(1, (int)ceilf(fl)) + 2);
             }
         } else if (w->damage > 0 && !miss && n > 0) {
-            float q = w->damage * w->eff[tag] * s->dmg * (s->moving ? w->movmod : 1), got;
+            float q = w->damage * w->eff[tag] * (s->dmg + s->admg) * (s->moving ? w->movmod : 1), got;
             if (w->dps) { if (w->intomelee && t->nbound > 0) q *= 0.7f; got = hurt(f, a, v, -1, q * n, w->ap, w->savepen, 0, 0); if (got > 0) wi->last = v; }
             else { int m = candidate(t, x, y); if (m >= 0) { got = hurt(f, a, v, m, q, w->ap, w->savepen, 0, 1); if (w->reaction > 0) react(f, t, m, 0, 0, w->reaction); } }
         }
@@ -192,7 +193,7 @@ static void fire(F *f, int a, Wi *wi, int n, int bars) {
                     float ax = q->x + q->ox[m] - x, ay = q->y + q->oy[m] - y, r = q->u->rad[m], l = sqrtf(ax * ax + ay * ay);
                     if (l > R + r) continue;
                     if (l > r) { float an = acosf(MAX(-1, MIN(1, (ax * bx + ay * by) / l))); if (an > half + asinf(MIN(1, r / l))) continue; }
-                    hurt(f, a, o, m, w->ablast * s->dmg * w->aeff[(int)q->u->tag], w->aap, w->asp, 0, 0);
+                    hurt(f, a, o, m, w->ablast * (s->dmg + s->admg) * w->aeff[(int)q->u->tag], w->aap, w->asp, 0, 0);
                 }
             }
         }
@@ -262,7 +263,7 @@ static void attack(F *f, int a) {
             /* every member hits the ordered target, and also the squad it is in contact with if that one attacks this squad */
             float all = 0; int hit[SQ]; float part[SQ]; int c = 0;
             for (int o = 0; o < f->n; o++) { S *q = &f->s[o]; if (q->side == s->side || q->n < 1 || !(o == v || (q->incodi && q->bind == a)) || hypotf(q->x - s->x, q->y - s->y) > reach(s, q)) continue; hit[c] = o; part[c++] = q->n; all += q->n; }
-            for (int i = 0; i < c; i++) hurt(f, a, hit[i], -1, w->damage * n * (hit[i] == v ? 1 : f->g->contact * part[i] / all) * w->eff[(int)f->s[hit[i]].u->tag] * s->dmg * (s->moving ? w->movmod : 1), w->ap, w->savepen, 1, 0);
+            for (int i = 0; i < c; i++) hurt(f, a, hit[i], -1, w->damage * n * (hit[i] == v ? 1 : f->g->contact * part[i] / all) * w->eff[(int)f->s[hit[i]].u->tag] * (s->dmg + s->admg) * (s->moving ? w->movmod : 1), w->ap, w->savepen, 1, 0);
             continue;
         }
         int last = wi->last; wi->last = -1;
@@ -459,6 +460,19 @@ static void vision(F *f) {
     }
 }
 
+/* areas that strengthen their own side: one kind counts once (the strongest) unless it adds up */
+static void auras(F *f) {
+    for (int a = 0; a < f->n; a++) f->s[a].admg = f->s[a].ataken = 0;
+    for (int b = 0; b < f->n; b++) {
+        const S *o = &f->s[b]; const U *u = o->u; if (o->n < 1 || u->aura <= 0) continue;
+        for (int a = 0; a < f->n; a++) {
+            S *s = &f->s[a]; if (s->side != o->side || s->n < 1 || hypotf(s->x - o->x, s->y - o->y) > u->aura) continue;
+            if (u->aurasum) { s->admg += u->auradmg; s->ataken += u->aurataken; }
+            else { s->admg = MAX(s->admg, u->auradmg); s->ataken = MIN(s->ataken, u->aurataken); }
+        }
+    }
+}
+
 static void add(F *f, const U *u, const W *ws, int side, float x, float y) {
     S *s = &f->s[f->n++]; memset(s, 0, sizeof *s); s->u = u; s->side = side; s->x = x; s->y = y; s->dx = side ? -1 : 1; s->N = s->n = (int)u->n; s->live = (1u << s->N) - 1;
     s->base = s->max = s->hp = u->hp; s->pmax = u->pool; s->dmg = 1; s->tgt = s->expl = s->bind = s->killer = -1; s->nw = (int)u->nw;
@@ -474,7 +488,7 @@ static float fight(const U *us, const W *ws, const G *g, const int *k, int na, i
     }
     int T = 151 * 16;
     for (f->t = 1; f->t <= T; f->t++) {
-        vision(f);
+        vision(f); auras(f);
         for (int a = 0; a < f->n; a++) if (f->s[a].n > 0) targets(f, a);
         for (int i = 0; i < f->n; i++) { int a = f->t & 1 ? i : f->n - 1 - i; if (f->s[a].n > 0) attack(f, a); }
         for (int i = 0; i < f->ne;) if (f->e[i].t <= f->t) { Ev e = f->e[i]; f->e[i] = f->e[--f->ne]; explode(f, &e); } else i++;

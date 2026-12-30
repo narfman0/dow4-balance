@@ -109,4 +109,7 @@ Both hold for one version of the game and need making again only after a patch.
 
 The game's files, code and unit tables. Nothing here is made or endorsed by the game's makers.
 
+A pack's own abilities (`units.json` `"abilities"`) count as far as they work unasked: members that come back, and areas that
+strengthen their own side (damage dealt and damage taken only). Abilities somebody has to use are left out, like the stock ones.
+
 Not measured: commanders, abilities used by hand, upgrades, economy, map control, retreating and reinforcing.

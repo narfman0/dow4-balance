@@ -23,7 +23,7 @@ WF = [(x, 1) for x in ("type main en dps damage ap savepen rmin rmax hashit hitd
       "arad acone ablast aap asp proj speed0 speed1 flight hitmax hitprec missmin missmax debuff debufft reveal reaction single mask own").split()] + \
      [("eff", 10), ("aeff", 10), ("hit", 3), ("btype", NB), ("bmin", NB), ("bmax", NB), ("bars", NB), ("ex", 17)]
 UF = [(x, 1) for x in ("n nw w0 hp armor save first tag size style specialist vehicle resist codi range rel melee vision run charge chargeadd chargemax chargerange meleeattack combat shootcharge "
-      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical regrow repair repairt calmheal leap noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
+      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical regrow repair repairt calmheal aura auradmg aurataken aurasum leap noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
      [("rad", MEM), ("spc", MEM), ("mass", MEM), ("order", MEM), ("stumble", MEM), ("react", MEM), ("xp", 10), ("lhp", 10), ("ldmg", 10), ("dex", 17)]
 GF = [(k, 1) for k in G]
 TAGS = "None LightInfantry Infantry HeavyInfantry LightVehicle Vehicle HeavyVehicle Monster Hero Structure".split()
@@ -52,7 +52,7 @@ class Sim:
             if not os.path.exists(f): sys.exit(f"{f} is missing: the game's unit numbers are not in this repository, see README, 'Unit numbers'")
         self.d = json.load(open(data or f"{ROOT}/private/sim_data.json")); self.packs = K.find() if packs is None else packs
         cards = cards or f"{ROOT}/private/unitcards.json"; self.units, self.roster, self.donor = P.load(cards, self.packs); self.d["packUnits"] = K.changes({"units": self.units.values()})
-        self.react = self.d.get("reactions") or {}; self.L = lib(); self.g = {**G, **(g or {})}; self.ix = {}; self.U = []; self.W = []
+        self.react = self.d.get("reactions") or {}; self.L = lib(); self.g = {**G, **(g or {})}; self.ix = {}; self.U = []; self.W = []; self.clicked = set()
 
     def explosion(self, e, impact=None, blast=None, ap=None):
         """An explosion of the data as the 17 numbers battle.c wants."""
@@ -88,6 +88,20 @@ class Sim:
             a = [q.get("AbsoluteModifier", self.d["buffs"][x["Buff"]].get("Common", {}).get("AbsoluteModifier", 0)) for q in self.d["buffs"][x["Buff"]]["Buffs"] if q["Stat"] == "Armor"]
             if a: w["debuff"] = 1 if a[0] > -3 else 2; w["debufft"] = int(16 * x["BuffDuration"])
         return w
+
+    def give(self, r, e):
+        """An ability the pack gives the unit (units.json "abilities"), as far as it works unasked: members that come back, an area
+        that strengthens its own side. Abilities somebody has to click do nothing here, like the stock ones."""
+        q = self.d["abilities"][e["like"]]
+        if q["Execution"] != "Passive": self.clicked.add(e["id"]); return
+        if q.get("AidBehaviour") == "SpawnModels": r["regrow"] = q["SpawnInterval"]; return
+        b = self.d["buffs"].get(q.get("MultipleComponentBasedBuffData")) or {}; radius = e.get("radius", q.get("Radius")); left = {"AllDamage": "auradmg", "IncomingDamageMultiplier": "aurataken"}
+        if not radius or "Area" not in b.get("Common", {}).get("Flags", []): print(f"{e['id']}: the simulator does not know {e['like']}: left out", file=sys.stderr); return
+        for x in b["Buffs"]:
+            k = left.pop(x.get("Stat"), None)
+            if k: r[k] = (e.get("buff") or {}).get(x["Stat"], x["RelativeModifier"])
+            elif x.get("Stat"): print(f"{e['id']}: the simulator does not know {x['Stat']} in an area: left out", file=sys.stderr)
+        r["aura"] = radius; r["aurasum"] = e.get("stack", True)
 
     def add(self, uid):
         """Unit uid as the simulator fights it: the donor's data, then what the pack changed."""
@@ -135,6 +149,7 @@ class Sim:
             if q["Execution"] != "Passive": continue
             if q["AidBehaviour"] == "SpawnModels": r["regrow"] = q["SpawnInterval"]
             elif q["AidBehaviour"] == "RestoreHealth" and q["AidPeriod"] > 0: r["repair"] = q["AidAmount"] or q["ModelBasedAidPercentage"]; r["repairt"] = q["AidPeriod"]
+        for e in (pack or {}).get("Given") or []: self.give(r, e)
         r["leap"] = max([self.d["abilities"][x].get("JumpRange", 0) for x in u.get("StartAbilities") or {} if self.d["abilities"].get(x, {}).get("SelfDestructOnCharge")] or [0])
         r["hidden"] = c["InvisibleRange"]; r["conceal"] = c["ConcealedRange"]; r["hidmod"] = c["ConcealedIncomingDamageModifier"]; r["noreact"] = u["ReactionImmunity"]
         for k, (m, name, _) in enumerate(M):
