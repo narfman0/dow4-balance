@@ -77,8 +77,9 @@ Fighting in the real game needs the arena mode of dow4-factions (`[Test] Arena=t
     python3 sim/battle.py units                      # what the simulator made of every unit
 
 **To balance a pack:** clone its repository next to this one, change numbers in its `pack/units.json`, run `battle.py pack <id>`. The game is
-not needed. `$DOW4_PACKS` names another folder of packs. All combat keys of `units.json` count; a pack that uses keys the
-simulator does not know is left out with a message.
+not needed. `$DOW4_PACKS` names another folder of packs. All combat keys of `units.json` count, `stealth`, `style` and `silent`
+included; a pack that uses keys the simulator does not know is left out with a message. Not in the fights: squad leaders bought later (`leaders`)
+and units an ability calls (`calls`).
 
 
 Needs Linux, gcc with OpenMP, Python 3 with numpy, and the unit numbers.

@@ -11,10 +11,10 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FROZEN = ROOT + "/data/fights/packs"
 WORD = {"SpaceMarine": "spm", "Ork": "ork", "AdeptusMechanicus": "adm", "Necron": "nec"}
 KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers", "abilities"}   # what this file understands of a units.json
-NOFIGHT = {"icons", "looks", "drop", "useUpgrades"}                      # looks and upgrades: nothing the simulator fights with
+NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "ownUpgrades"}                      # looks and upgrades: nothing the simulator fights with
 OFFICERS = ("unit_imp_commander", "unit_imp_veteran")                    # join a squad instead of fighting as one: left out of armies, like the heroes
-ABILITY = {"like", "give", "take", "by", "cooldown", "duration", "radius", "range", "amount", "period", "charges", "damage", "buff", "with", "stack", "without", "auto", "icon"}
-STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag"}
+ABILITY = {"like", "give", "take", "by", "cooldown", "duration", "radius", "range", "amount", "period", "charges", "damage", "buff", "with", "stack", "without", "auto", "icon", "calls"}
+STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag", "stealth", "style", "silent"}
 F = np.float32
 
 
@@ -96,10 +96,15 @@ def twin(u, uid, s, use=None, models=None):
     c["armor"] = moved(u["armor"], s.get("armor", 0), 10); c["invuln"] = s.get("invuln", u["invuln"]); c["meleeSpecialist"] = s.get("melee", u["meleeSpecialist"]); c["tag"] = s.get("tag", u["tag"])
     if "concealed" in s: c["concealed"] = s["concealed"]
     if "aoc" in s: c["aoc"] = s["aoc"]
+    if "stealth" in s: c["stealth"] = {True: [40, 15], False: [-1, -1]}[s["stealth"]] if isinstance(s["stealth"], bool) else s["stealth"]
+    if "style" in s: c["style"] = s["style"].capitalize()
     for i, m in enumerate(c["members"]):
         r = (use or {}).get(m["id"].lower())
         if r: stock = models[r["model"].lower()]; m = {**scaled(stock, r), "n": m["n"], "stock": stock}
         n = max(1, scale(m["n"], s.get("squad", 1))) if m["n"] > 1 else m["n"]; c["members"][i] = {**scaled(m, s), "n": n}
+    for m in c["members"]:                                               # guns the model does not carry (plugin/Fighting.cs)
+        for w in m["weapons"]:
+            if s.get("silent") is True and w["type"] in ("Ranged", "SecondaryRanged") or isinstance(s.get("silent"), list) and w["id"].startswith(tuple(s["silent"])): w["silent"] = True
     return c
 
 
@@ -132,6 +137,10 @@ def change(c, donor):
     wn = {"damage": "Damage", "blast": "AreaBlastDamage", "perSec": "DamagePerSec", "ap": "ArmorPenetration"}; pn = {"impact": "ImpactDamage", "blast": "BlastDamage", "ap": "ArmorPenetration"}
     o = {"Donor": donor["id"], "Unit": {names[k]: c[k] for k in names if c[k] != donor[k]}, "Members": []}
     if "concealed" in c: o["Unit"]["Combat.ConcealedRange"] = c["concealed"]
+    if "stealth" in c:
+        o["Unit"]["Combat.InvisibleRange"] = c["stealth"][0]; o["Unit"].setdefault("Combat.ConcealedRange", c["stealth"][1])
+        if c["stealth"][0] > 0: o["Hidden"] = True
+    if c["style"] != donor["style"]: o["Unit"]["DefaultStyle"] = c["style"]
     if "aoc" in c: o["Aoc"] = c["aoc"]
     if c.get("given"): o["Given"] = c["given"]
     for m, dm in zip(c["members"], donor["members"]):
@@ -140,6 +149,7 @@ def change(c, donor):
         for w, dw in zip(m["weapons"], dm["weapons"]):
             ch = {wn[k]: w[k] for k in wn if w.get(k) != dw.get(k)}; p, dp = w.get("projectile"), dw.get("projectile")
             if p != dp: ch["Projectile"] = {pn[k]: p[k] for k in pn if p[k] != dp[k]}
+            if w.get("silent"): ch["Silent"] = True
             x["Weapons"].append({"DonorWeapon": dw["id"], **ch})
         o["Members"].append(x)
     return o

@@ -108,6 +108,7 @@ class Sim:
         if uid in self.ix: return self.ix[uid]
         pack = self.d["packUnits"].get(uid); base = pack["Donor"] if pack else uid; u = dict(self.d["units"][base]); c = dict(u["Combat"]); r = np.zeros((), dt(UF)); M = []
         for k, v in (pack or {}).get("Unit", {}).items(): (c if k.startswith("Combat.") else u)[k.split(".")[-1]] = v
+        if (pack or {}).get("Hidden") and not c["ConcealedIncomingDamageModifier"]: c["ConcealedIncomingDamageModifier"] = -0.3
         aoc = (pack or {}).get("Aoc", 1); c["ArmorOfContemptMultiplierPerModelKill"] *= aoc; c["GainArmorOfContemptPerKill"] = c["GainArmorOfContemptPerKill"] and aoc > 0
         for i, a in enumerate(u["Models"] + u["Vehicles"]):
             o = pack["Members"][i] if pack else {}; name = o.get("Model") or a.get("Model") or a["Vehicle"]; M += [(self.d["models"][name], name, o)] * int(o.get("Amount", a["Amount"]))
@@ -119,7 +120,7 @@ class Sim:
             for x in m["Weapons"]:
                 ov = next((q for q in left if q["DonorWeapon"] == x["Weapon"]), None)
                 if ov: left.remove(ov)
-                if not (x["Enabled"] and x["InSkirmish"]) or x["Weapon"] in off: continue
+                if not (x["Enabled"] and x["InSkirmish"]) or x["Weapon"] in off or (ov or {}).get("Silent"): continue
                 w = self.weapon(u, x["Weapon"], x, veh, ov or {})
                 if w is None: continue
                 own = k if veh and not w["type"] else -1; key = (x["Weapon"], x["CGuid"]) if x["CanBeSharedWithOtherMembers"] and own < 0 else (x["Weapon"], x["CGuid"], k)
