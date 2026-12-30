@@ -14,7 +14,7 @@ against each other, measured, and the tools that measure it.
 | Tyranids | **+8** | +9 | +7 | +16 (±9) | +17 | 40 |
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
 | World Eaters | **+6** | +9 | +3 | +14 (±8) | +15 | 40 |
-| Chaos Space Marines | **+6** | +7 | +4 | +10 (±8) | +12 | 41 |
+| Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), old numbers | +12 | 41 |
 | Emperor's Children | **+5** | +7 | +4 | +4 (±8) | +2 | 44 |
 | Eldar | **+5** | +5 | +5 | +9 (±8) | +7 | 45 |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) | +5 | 96 |
