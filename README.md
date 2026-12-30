@@ -15,10 +15,10 @@ against each other, measured, and the tools that measure it.
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
 | Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), old numbers | +12 | 41 |
 | Emperor's Children (30 December) | **+3** | +3 | +2 | +4 (±8), old numbers | +2 | 44 |
-| Eldar | **+5** | +5 | +5 | +9 (±8) | +7 | 45 |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) | +5 | 96 |
 | Thousand Sons | **+4** | +4 | +4 | +4 (±10) | +3 | 34 |
 | *Space Marines (stock)* | *+3* | *+3* | *+3* | *0, the yardstick* | | |
+| Eldar (30 December) | **+3** | +2 | +4 | +9 (±8), old numbers | +7 | 45 |
 | Chaos Daemons | **+3** | +4 | +1 | +3 (±10) | +4 | 38 |
 | Tau Empire | **+2** | +4 | +1 | -3 (±8) | -4 | 46 |
 | *Orks (stock)* | *+2* | *+2* | *+2* | *0, the yardstick* | | |
