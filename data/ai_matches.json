@@ -1,0 +1,201 @@
+{
+ "open": {
+  "slots": 23,
+  "points": {
+   "req": [
+    1.1,
+    1.9,
+    4.6,
+    10.5,
+    18.0
+   ],
+   "power": [
+    0.9,
+    3.6,
+    9.9,
+    17.2
+   ]
+  }
+ },
+ "spm.veryeasy": {
+  "slots": 12,
+  "points": {
+   "req": [
+    6.5,
+    9.1
+   ],
+   "power": [
+    1.7
+   ]
+  },
+  "units": [],
+  "forts": 1
+ },
+ "spm.low": {
+  "slots": 19,
+  "points": {
+   "req": [
+    1.2,
+    5.6,
+    10.5,
+    29.5
+   ],
+   "power": [
+    3.4,
+    12.3
+   ]
+  },
+  "units": [],
+  "forts": 1
+ },
+ "spm.high": {
+  "slots": 156,
+  "points": {
+   "req": [
+    1.2,
+    4.0
+   ],
+   "power": [
+    1.0,
+    13.2
+   ]
+  },
+  "units": [
+   "unit_spm_infiltrat_boltcarbine_default"
+  ],
+  "forts": 2
+ },
+ "ork.veryeasy": {
+  "slots": 164,
+  "points": {
+   "req": [],
+   "power": [
+    5.5
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "ork.low": {
+  "slots": 51,
+  "points": {
+   "req": [
+    3.8
+   ],
+   "power": [
+    2.8,
+    29.0
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "ork.high": {
+  "slots": 152,
+  "points": {
+   "req": [
+    1.3,
+    3.6,
+    6.9,
+    16.2
+   ],
+   "power": [
+    1.2,
+    3.5,
+    10.4
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "adm.veryeasy": {
+  "slots": 11,
+  "points": {
+   "req": [
+    10.1
+   ],
+   "power": [
+    0.9,
+    12.1
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "adm.low": {
+  "slots": 10,
+  "points": {
+   "req": [
+    4.4,
+    7.9,
+    11.0
+   ],
+   "power": [
+    0.9,
+    1.6,
+    8.4,
+    16.5
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "adm.high": {
+  "slots": 120,
+  "points": {
+   "req": [
+    0.9,
+    1.3,
+    2.4,
+    5.0
+   ],
+   "power": [
+    0.8,
+    10.4
+   ]
+  },
+  "units": [],
+  "forts": 3
+ },
+ "nec.veryeasy": {
+  "slots": 78,
+  "points": {
+   "req": [],
+   "power": [
+    0.9
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "nec.low": {
+  "slots": 26,
+  "points": {
+   "req": [],
+   "power": [
+    1.2,
+    4.1
+   ]
+  },
+  "units": [],
+  "forts": 2
+ },
+ "nec.high": {
+  "slots": 23,
+  "points": {
+   "req": [
+    5.0,
+    5.3,
+    6.0,
+    13.9
+   ],
+   "power": [
+    12.2
+   ]
+  },
+  "units": [
+   "unit_nec_scarabs_standard_default"
+  ],
+  "forts": 2
+ }
+}

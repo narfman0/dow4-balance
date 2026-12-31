@@ -5,9 +5,9 @@
 #include <string.h>
 #include "layout.h"
 
-#define SQ 30
+#define SQ 64
 #define MW 40
-#define EV 512
+#define EV 1024
 #define DT 0.0625f
 #define PI 3.14159265f
 #define CL(x) ((x) < 0 ? 0 : (x) > 1 ? 1 : (x))

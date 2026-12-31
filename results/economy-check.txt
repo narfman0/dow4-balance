@@ -1,0 +1,72 @@
+spm hard   open  3 min  logs   1.7 squads    617 (+-189, 3 slots)   simulator   2.0 squads    709 (+-55)  phase 1.8 alive 2.8 rating 15 income 716 bank 103
+spm hard   open  6 min  logs   3.0 squads   1150 (+-0, 3 slots)   simulator   4.0 squads   1470 (+-260)  phase 3.0 alive 4.1 rating 31 income 1040 bank 148
+spm hard   open 10 min  logs   5.3 squads   2217 (+-499, 3 slots)   simulator   5.9 squads   2334 (+-449)  phase 3.3 alive 4.7 rating 42 income 1071 bank 168
+spm hard   open 15 min  logs   7.0 squads   3225 (+-361, 3 slots)   simulator   8.1 squads   3386 (+-877)  phase 3.6 alive 4.9 rating 50 income 1091 bank 361
+spm hard   open 20 min  logs   8.0 squads   3833 (+-382, 3 slots)   simulator  11.3 squads   4956 (+-1099)  phase 4.2 alive 4.9 rating 55 income 1083 bank 297
+    spent by minute 20: unit 5116, income 3675, building 1074, hero 997, gear 619, fort 604, upgrade 511
+spm insane cut   3 min  logs   1.5 squads    549 (+-217, 36 slots)   simulator   1.6 squads    569 (+-231)  phase 0.0 alive 1.6 rating 9 income 426 bank 152
+spm insane cut   6 min  logs   4.6 squads   1792 (+-224, 36 slots)   simulator   3.6 squads   1270 (+-323)  phase 1.3 alive 2.4 rating 16 income 564 bank 210
+spm insane cut  10 min  logs   7.5 squads   3312 (+-717, 8 slots)   simulator   7.2 squads   2689 (+-270)  phase 2.3 alive 3.0 rating 28 income 587 bank 193
+spm insane cut  15 min  logs  10.0 squads   4695 (+-0, 1 slots)   simulator  11.0 squads   4239 (+-539)  phase 2.7 alive 2.7 rating 27 income 577 bank 187
+spm insane cut  20 min  logs -                                           simulator  16.0 squads   6159 (+-672)  phase 3.0 alive 3.0 rating 26 income 586 bank 227
+    spent by minute 20: unit 6235, income 2225, building 608, gear 524, fort 508, hero 134
+spm medium cut   3 min  logs -                                           simulator   1.1 squads    402 (+-125)  phase 0.0 alive 1.9 rating 10 income 397 bank 255
+spm medium cut   6 min  logs -                                           simulator   1.4 squads    490 (+-204)  phase 0.6 alive 1.8 rating 9 income 494 bank 304
+spm medium cut  10 min  logs -                                           simulator   1.9 squads    674 (+-297)  phase 0.9 alive 1.6 rating 9 income 526 bank 464
+spm medium cut  15 min  logs -                                           simulator   3.0 squads   1070 (+-308)  phase 1.6 alive 2.0 rating 12 income 629 bank 523
+spm medium cut  20 min  logs -                                           simulator   4.0 squads   1466 (+-382)  phase 2.0 alive 1.9 rating 15 income 678 bank 638
+    spent by minute 20: income 2100, unit 1476, gear 302, fort 280, building 200
+ork hard   open  3 min  logs   3.0 squads    480 (+-0, 3 slots)   simulator   4.2 squads    672 (+-64)  phase 1.0 alive 4.8 rating 10 income 644 bank 107
+ork hard   open  6 min  logs   6.0 squads   1243 (+-115, 3 slots)   simulator   7.7 squads   1383 (+-104)  phase 2.7 alive 6.9 rating 26 income 849 bank 63
+ork hard   open 10 min  logs  10.3 squads   2063 (+-251, 3 slots)   simulator  11.9 squads   2357 (+-152)  phase 3.2 alive 9.3 rating 40 income 945 bank 119
+ork hard   open 15 min  logs  19.0 squads   3970 (+-380, 3 slots)   simulator  19.1 squads   3785 (+-418)  phase 4.0 alive 11.8 rating 53 income 1063 bank 148
+ork hard   open 20 min  logs  27.7 squads   6177 (+-1358, 3 slots)   simulator  27.6 squads   5734 (+-555)  phase 4.5 alive 13.5 rating 68 income 1091 bank 89
+    spent by minute 20: unit 6263, income 3368, building 1055, gear 947, hero 892, fort 814
+ork insane cut   3 min  logs   3.7 squads    704 (+-331, 105 slots)   simulator   4.5 squads    712 (+-118)  phase 0.2 alive 3.9 rating 9 income 408 bank 49
+ork insane cut   6 min  logs   6.4 squads   1377 (+-443, 105 slots)   simulator   7.9 squads   1260 (+-203)  phase 1.0 alive 4.5 rating 11 income 523 bank 67
+ork insane cut  10 min  logs  13.4 squads   2975 (+-876, 76 slots)   simulator  13.1 squads   2224 (+-274)  phase 1.9 alive 5.0 rating 20 income 635 bank 93
+ork insane cut  15 min  logs  22.3 squads   4968 (+-1387, 40 slots)   simulator  21.4 squads   4099 (+-403)  phase 3.0 alive 6.7 rating 37 income 716 bank 136
+ork insane cut  20 min  logs  31.9 squads   7173 (+-1896, 20 slots)   simulator  34.5 squads   6947 (+-551)  phase 3.4 alive 7.5 rating 43 income 711 bank 177
+    spent by minute 20: unit 7397, income 3712, fort 1344, hero 1145, building 811, gear 770
+ork medium cut   3 min  logs   3.1 squads    557 (+-751, 37 slots)   simulator   3.0 squads    480 (+-0)  phase 0.0 alive 3.7 rating 7 income 332 bank 305
+ork medium cut   6 min  logs   4.7 squads    862 (+-884, 37 slots)   simulator   4.4 squads    708 (+-94)  phase 0.0 alive 4.3 rating 9 income 397 bank 269
+ork medium cut  10 min  logs   5.7 squads   1016 (+-268, 22 slots)   simulator   6.0 squads    960 (+-202)  phase 0.7 alive 4.3 rating 9 income 417 bank 382
+ork medium cut  15 min  logs  10.2 squads   1948 (+-721, 14 slots)   simulator   8.2 squads   1312 (+-203)  phase 1.0 alive 4.8 rating 11 income 428 bank 470
+ork medium cut  20 min  logs  13.5 squads   2696 (+-575, 6 slots)   simulator  10.4 squads   1677 (+-206)  phase 1.5 alive 4.5 rating 12 income 427 bank 549
+    spent by minute 20: unit 1713, income 672, building 355, gear 351, fort 182
+adm hard   open  3 min  logs   3.0 squads    300 (+-0, 1 slots)   simulator   4.5 squads    452 (+-59)  phase 1.5 alive 5.8 rating 26 income 657 bank 34
+adm hard   open  6 min  logs   5.0 squads    665 (+-0, 1 slots)   simulator   7.5 squads    881 (+-128)  phase 3.0 alive 7.5 rating 52 income 992 bank 73
+adm hard   open 10 min  logs   8.0 squads   1670 (+-0, 1 slots)   simulator  11.7 squads   2236 (+-485)  phase 5.0 alive 9.3 rating 103 income 1075 bank 112
+adm hard   open 15 min  logs  18.0 squads   5955 (+-0, 1 slots)   simulator  16.7 squads   4432 (+-622)  phase 6.0 alive 9.9 rating 150 income 1066 bank 201
+adm hard   open 20 min  logs  20.0 squads   7475 (+-0, 1 slots)   simulator  22.8 squads   7106 (+-720)  phase 6.0 alive 10.3 rating 171 income 1068 bank 170
+    spent by minute 20: unit 7476, income 4061, gear 1890, fort 1245, hero 1220, noosphere 950, building 655
+adm insane cut   3 min  logs   3.0 squads    299 (+-11, 89 slots)   simulator   4.2 squads    420 (+-90)  phase 0.6 alive 4.6 rating 15 income 592 bank 56
+adm insane cut   6 min  logs   4.2 squads    456 (+-145, 89 slots)   simulator   7.5 squads    785 (+-215)  phase 1.1 alive 4.6 rating 31 income 672 bank 175
+adm insane cut  10 min  logs   6.1 squads    921 (+-529, 44 slots)   simulator  12.6 squads   1552 (+-384)  phase 3.0 alive 5.3 rating 58 income 715 bank 1112
+adm insane cut  15 min  logs  13.6 squads   3575 (+-2329, 14 slots)   simulator  20.2 squads   3888 (+-567)  phase 4.1 alive 5.7 rating 95 income 713 bank 1372
+adm insane cut  20 min  logs  18.6 squads   5779 (+-4336, 7 slots)   simulator  29.0 squads   7252 (+-773)  phase 4.8 alive 5.5 rating 107 income 711 bank 2234
+    spent by minute 20: unit 7618, income 3158, fort 2122, hero 1621, gear 1548, building 655, noosphere 638
+adm medium cut   3 min  logs   1.1 squads    112 (+-33, 8 slots)   simulator   2.3 squads    232 (+-47)  phase 0.0 alive 3.9 rating 12 income 332 bank 263
+adm medium cut   6 min  logs   3.1 squads    312 (+-93, 8 slots)   simulator   3.9 squads    390 (+-54)  phase 0.0 alive 4.4 rating 13 income 428 bank 210
+adm medium cut  10 min  logs   5.2 squads    669 (+-248, 8 slots)   simulator   5.8 squads    578 (+-106)  phase 1.0 alive 4.8 rating 15 income 534 bank 355
+adm medium cut  15 min  logs   9.0 squads   1431 (+-390, 7 slots)   simulator   8.1 squads    826 (+-185)  phase 1.9 alive 5.0 rating 23 income 658 bank 549
+adm medium cut  20 min  logs  11.7 squads   2400 (+-826, 3 slots)   simulator  10.8 squads   1300 (+-280)  phase 3.0 alive 4.6 rating 36 income 711 bank 722
+    spent by minute 20: income 2855, unit 1376, gear 529, noosphere 429, fort 300, building 255
+nec hard   open  3 min  logs   6.0 squads     60 (+-0, 1 slots)   simulator   5.8 squads     52 (+-7)  phase 2.0 alive 7.0 rating 51 income 0 bank 8
+nec hard   open  6 min  logs   8.0 squads     78 (+-0, 1 slots)   simulator  10.1 squads    121 (+-26)  phase 3.1 alive 9.6 rating 78 income 0 bank 24
+nec hard   open 10 min  logs  23.0 squads    331 (+-0, 1 slots)   simulator  17.5 squads    257 (+-40)  phase 5.1 alive 13.2 rating 117 income 0 bank 46
+nec hard   open 15 min  logs  36.0 squads    717 (+-0, 1 slots)   simulator  23.4 squads    422 (+-76)  phase 5.3 alive 12.9 rating 129 income 0 bank 152
+nec hard   open 20 min  logs  57.0 squads   1380 (+-0, 1 slots)   simulator  30.2 squads    663 (+-128)  phase 5.5 alive 12.8 rating 139 income 0 bank 330
+    spent by minute 20: unit 700, hero 296, fort 235, gear 130, building 60, upgrade 15
+nec insane cut   3 min  logs   7.5 squads     72 (+-8, 21 slots)   simulator   6.4 squads     61 (+-19)  phase 2.9 alive 5.8 rating 51 income 0 bank 14
+nec insane cut   6 min  logs  13.7 squads    166 (+-23, 21 slots)   simulator  16.3 squads    232 (+-30)  phase 4.3 alive 10.7 rating 102 income 0 bank 28
+nec insane cut  10 min  logs  27.8 squads    545 (+-74, 19 slots)   simulator  25.6 squads    448 (+-75)  phase 5.2 alive 10.7 rating 114 income 0 bank 116
+nec insane cut  15 min  logs  59.4 squads   1601 (+-141, 13 slots)   simulator  43.6 squads    919 (+-161)  phase 5.6 alive 12.2 rating 138 income 0 bank 251
+nec insane cut  20 min  logs  75.3 squads   2161 (+-270, 7 slots)   simulator  59.3 squads   1476 (+-256)  phase 5.6 alive 11.0 rating 142 income 0 bank 503
+    spent by minute 20: unit 1529, hero 310, fort 216, gear 123, building 60, upgrade 15
+nec medium cut   3 min  logs   3.4 squads     28 (+-9, 19 slots)   simulator   3.2 squads     26 (+-5)  phase 1.0 alive 4.8 rating 31 income 0 bank 88
+nec medium cut   6 min  logs   8.8 squads     78 (+-22, 19 slots)   simulator   5.5 squads     52 (+-12)  phase 2.0 alive 6.0 rating 45 income 0 bank 132
+nec medium cut  10 min  logs  18.0 squads    212 (+-44, 11 slots)   simulator   9.7 squads    129 (+-24)  phase 3.9 alive 8.1 rating 69 income 0 bank 290
+nec medium cut  15 min  logs  26.0 squads    343 (+-63, 7 slots)   simulator  18.6 squads    288 (+-44)  phase 4.9 alive 11.9 rating 107 income 0 bank 454
+nec medium cut  20 min  logs  37.3 squads    653 (+-25, 3 slots)   simulator  23.9 squads    433 (+-61)  phase 4.9 alive 11.4 rating 115 income 0 bank 514
+    spent by minute 20: unit 449, hero 178, fort 142, gear 110, building 60, upgrade 15

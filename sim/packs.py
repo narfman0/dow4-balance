@@ -11,7 +11,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FROZEN = ROOT + "/data/fights/packs"
 WORD = {"SpaceMarine": "spm", "Ork": "ork", "AdeptusMechanicus": "adm", "Necron": "nec"}
 KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers", "abilities"}   # what this file understands of a units.json
-NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "ownUpgrades"}                      # looks and upgrades: nothing the simulator fights with
+NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "ownUpgrades", "teleporters"}                      # looks and upgrades: nothing the simulator fights with
 OFFICERS = ("unit_imp_commander", "unit_imp_veteran")                    # join a squad instead of fighting as one: left out of armies, like the heroes
 ABILITY = {"like", "give", "take", "by", "cooldown", "duration", "radius", "range", "amount", "period", "charges", "damage", "buff", "with", "stack", "without", "auto", "icon", "calls"}
 STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag", "stealth", "style", "silent"}
@@ -38,7 +38,7 @@ class Pack:
             bad = [x for x in e if x not in ABILITY and x[0] != "_"]
             if bad: print(f"{self.id}: abilities {k}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
         for where, e in [(e["id"], e) for e in self.units.values()] + self.rules + list(self.use.items()) + list(self.extra.items()):
-            bad = [k for k in e if k not in STATS | {"id", "donor", "card", "model", "transport", "boards"} and k[0] != "_"]
+            bad = [k for k in e if k not in STATS | {"id", "donor", "card", "cardFrom", "model", "transport", "boards", "upkeep", "population", "spacing"} and k[0] != "_"]
             if bad: print(f"{self.id}: {where}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
 
     def spec(self, donor):
