@@ -39,6 +39,10 @@ How to read it:
   being too weak; in the real fights also World Eaters (too strong, with the old numbers:
   their prices went up on 30 December).
 - "Same money" takes the stock four as level with each other (`data/rates.json`), because their economies differ.
+- **31 December: ten packs sell one squad more** (their flamer squad), which the table above does not count. `battle.py pack <id> --n 1000`,
+  before and after, ±1: Chaos +3 / +4, World Eaters 0 / +1, Death Guard +4 / +4, Thousand Sons +4 / +5, Emperor's Children +2 / +4,
+  Eldar +4 / +6, Sisters +5 / +6, Inquisition +3 / +4, Custodes +3 / +3, Votann +1 / +3.
+  How the prices were found: [flamer-squads.md](https://github.com/narfman0/dow4-factions/blob/main/docs/passes/flamer-squads.md).
 - Pack against pack is not measured yet. Early = headquarters and first production building, late = everything.
 
 ## How far to trust the simulator
