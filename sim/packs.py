@@ -10,8 +10,8 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FROZEN = ROOT + "/data/fights/packs"
 WORD = {"SpaceMarine": "spm", "Ork": "ork", "AdeptusMechanicus": "adm", "Necron": "nec"}
-KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers", "abilities", "altars"}   # what this file understands of a units.json
-NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "dropUnits", "dropAiCompositions", "dropAiUpgrades", "ownUpgrades", "teleporters"}                      # looks and upgrades: nothing the simulator fights with
+KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers", "abilities", "altars", "dropUnits"}   # what this file understands of a units.json
+NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "dropAiCompositions", "dropAiUpgrades", "ownUpgrades", "teleporters"}                      # looks and upgrades: nothing the simulator fights with
 OFFICERS = ("unit_imp_commander", "unit_imp_veteran")                    # join a squad instead of fighting as one: left out of armies, like the heroes
 ABILITY = {"like", "give", "take", "by", "cooldown", "duration", "radius", "range", "amount", "period", "charges", "damage", "buff", "with", "stack", "without", "auto", "icon", "calls"}
 STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag", "stealth", "style", "silent"}
@@ -116,7 +116,7 @@ def cards(d, packs):
     for p in packs.values():
         made = set()
         for o in opts:
-            if not o["building"].startswith("bdg" + p.di) or p.di not in o["unit"]: continue
+            if not o["building"].startswith("bdg" + p.di) or p.di not in o["unit"] or o["unit"] in p.gone: continue
             uid, s = p.spec(o["unit"]); k = s.get("cost", 1)
             if uid not in made: made.add(uid); units.append({**twin(by[o["unit"]], uid, s, p.use, models), "given": p.given(o["unit"])})
             options.append({**o, "building": o["building"].replace(p.di, f"_{p.id}_", 1), "unit": uid, "time": times(o["time"], s.get("time", 1)), "cost": {r: scale(v, k) if k != 1 else v for r, v in o["cost"].items()}})
