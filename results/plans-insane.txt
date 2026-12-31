@@ -50,10 +50,10 @@ sob     own      52+-1     76      63      55      38      28                54 
         penance      from minute 10: 50+-2
         order        from minute 10: 42+-2
 sob     donor    47+-1     41      56      45      46      44                48   58   56   25
-tau     own      47+-1     60      40      41      47      44                45   62   57   22
-        armour       from minute 10: 44+-2
+tau     own      41+-1     42      33      41      50      41                42   54   50   19
+        armour       from minute 10: 45+-2
         suits        from minute 10: 48+-2
-        kauyon       from minute 10: 40+-2
+        kauyon       from minute 10: 39+-2
 tau     donor    39+-1     30      23      44      46      51                42   50   44   19
 tso     own      56+-1     67      80      57      43      35                60   70   61   34
         occult       from minute 10: 43+-2
