@@ -56,6 +56,8 @@ class Book:
             if ai:
                 if ai.get("army"): f["army"] = ai["army"][i]
                 if ai.get("strength"): f["strength"] = ai["strength"][i]
+                if ai.get("income"): f["need"] = dict(zip(("req", "power"), ai["income"][i]))
+                if ai.get("noosphere"): f["noomin"] = ai["noosphere"][i]
                 if (ai.get("build") or [None] * 7)[i] is not None: f["build"] = ai["build"][i]
                 if (ai.get("buildingUpgrades") or [None] * 7)[i] is not None: f["upgrades"] = ai["buildingUpgrades"][i]
                 for b, l in (ai.get("forts") or {}).items(): f["forts"][b] = l[i]

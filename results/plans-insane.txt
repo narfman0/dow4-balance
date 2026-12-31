@@ -1,81 +1,81 @@
 level insane, 100 armies a side
 faction plan    all      3 min   6 min  10 min  15 min  20 min    against  spm  ork  adm  nec
-csm     own      54+-1     65      69      58      43      35                58   67   62   28
-        iron         from minute 10: 43+-2
+csm     own      54+-1     62      70      61      41      36                58   67   62   28
+        iron         from minute 10: 46+-2
         elite        from minute 10: 42+-2
-        horde        from minute 10: 52+-2
-csm     donor    49+-1     50      56      51      44      40                51   59   60   24
-cus     own      55+-1     62      79      57      40      38                58   68   56   39
-        allarus      from minute 10: 41+-2
-        caladius     from minute 10: 39+-2
-        shield       from minute 10: 55+-2
+        horde        from minute 10: 50+-2
+csm     donor    48+-1     50      56      51      44      40                51   58   59   24
+cus     own      58+-1     61      82      63      44      39                60   72   60   40
+        allarus      from minute 10: 51+-2
+        caladius     from minute 10: 41+-2
+        shield       from minute 10: 54+-2
 cus     donor    42+-1     43      40      44      40      42                41   52   51   23
-dae     own      49+-1     60      45      35      48      56                49   66   60   20
+dae     own      49+-1     60      44      35      48      56                48   66   59   20
         khorne       from minute 10: 37+-2
-        engines      from minute 10: 56+-2
-        legion       from minute 10: 46+-2
-dae     donor    47+-1     60      47      36      41      51                47   66   56   19
-dgu     own      54+-1     63      66      55      43      44                61   72   55   30
-        blightlords  from minute 10: 50+-2
+        engines      from minute 10: 55+-2
+        legion       from minute 10: 47+-2
+dae     donor    47+-1     60      48      37      40      52                48   66   56   19
+dgu     own      57+-1     66      68      58      50      42                60   74   59   34
+        blightlords  from minute 10: 49+-2
         hulks        from minute 10: 63+-2
-        rot          from minute 10: 29+-2
-dgu     donor    53+-1     48      54      58      55      48                56   70   55   29
-dke     own      53+-1     56      40      43      60      63                54   66   62   28
-        raiders      from minute 10: 53+-2
-        wings        from minute 10: 51+-2
+        rot          from minute 10: 38+-2
+dgu     donor    53+-1     47      54      59      56      47                56   70   55   29
+dke     own      51+-1     55      40      43      59      60                53   66   60   27
+        raiders      from minute 10: 50+-2
+        wings        from minute 10: 50+-2
         coven        from minute 10: 63+-2
 dke     donor    38+-1     49      28      33      36      42                39   52   45   14
-eld     own      55+-1     66      77      60      40      33                58   71   58   35
-        shrines      from minute 10: 39+-2
-        spirits      from minute 10: 58+-2
-        windriders   from minute 10: 37+-2
-eld     donor    47+-1     49      52      44      45      42                48   57   56   25
-emc     own      59+-1     72      79      64      46      34                64   72   64   37
-        noise        from minute 10: 60+-2
-        court        from minute 10: 44+-2
+eld     own      59+-1     74      76      64      46      34                61   75   61   38
+        shrines      from minute 10: 42+-2
+        spirits      from minute 10: 62+-2
+        windriders   from minute 10: 40+-2
+eld     donor    47+-1     50      52      44      45      42                47   57   56   26
+emc     own      61+-1     77      84      68      43      35                66   77   63   39
+        noise        from minute 10: 58+-2
+        court        from minute 10: 49+-2
         perfection   from minute 10: 39+-2
-emc     donor    46+-1     49      57      45      42      38                46   59   58   21
-gua     own      48+-1     41      35      52      56      57                49   57   60   26
-        tanks        from minute 10: 62+-2
-        artillery    from minute 10: 50+-2
+emc     donor    46+-1     49      57      45      43      39                47   60   59   21
+gua     own      47+-1     36      33      54      55      59                50   58   57   24
+        tanks        from minute 10: 58+-2
+        artillery    from minute 10: 57+-2
         regiment     from minute 10: 52+-2
-gua     donor    44+-1     22      20      48      62      66                49   49   50   26
-inq     own      47+-1     77      63      46      28      23                50   62   55   23
-        terminators  from minute 10: 25+-2
-        dreadknights from minute 10: 44+-2
-        ordo         from minute 10: 28+-2
-inq     donor    44+-1     53      50      43      35      41                45   57   53   22
-sob     own      52+-1     76      63      55      38      28                54   70   57   27
-        fire         from minute 10: 30+-2
-        penance      from minute 10: 50+-2
-        order        from minute 10: 42+-2
-sob     donor    47+-1     41      56      45      46      44                48   58   56   25
-tau     own      41+-1     42      33      41      50      41                42   54   50   19
-        armour       from minute 10: 45+-2
-        suits        from minute 10: 48+-2
-        kauyon       from minute 10: 39+-2
-tau     donor    39+-1     30      23      44      46      51                42   50   44   19
-tso     own      56+-1     67      80      57      43      35                60   70   61   34
-        occult       from minute 10: 43+-2
-        cabal        from minute 10: 51+-2
-        daemons      from minute 10: 41+-2
-tso     donor    49+-1     42      55      47      52      50                51   60   59   27
-tyr     own      53+-1     54      42      49      59      60                54   68   62   25
-        beasts       from minute 10: 65+-2
-        swarm        from minute 10: 53+-2
-        synapse      from minute 10: 49+-2
-tyr     donor    48+-1     54      39      43      41      65                50   64   58   22
-vot     own      54+-1     64      68      58      44      35                56   68   61   30
-        hearthguard  from minute 10: 46+-2
-        hekaton      from minute 10: 37+-2
-        firebase     from minute 10: 54+-2
+gua     donor    43+-1     22      20      48      62      65                49   49   50   26
+inq     own      49+-1     76      62      50      33      27                52   64   57   25
+        terminators  from minute 10: 29+-2
+        dreadknights from minute 10: 50+-2
+        ordo         from minute 10: 30+-2
+inq     donor    45+-1     53      50      43      36      42                46   57   53   23
+sob     own      55+-1     77      68      60      41      32                60   70   61   30
+        fire         from minute 10: 39+-2
+        penance      from minute 10: 55+-2
+        order        from minute 10: 39+-2
+sob     donor    47+-1     41      56      45      46      45                48   58   56   24
+tau     own      41+-1     38      29      49      43      46                43   54   50   18
+        armour       from minute 10: 49+-2
+        suits        from minute 10: 49+-2
+        kauyon       from minute 10: 40+-2
+tau     donor    39+-1     29      23      44      46      52                42   50   45   19
+tso     own      58+-1     67      82      59      42      39                63   71   59   37
+        occult       from minute 10: 44+-2
+        cabal        from minute 10: 52+-2
+        daemons      from minute 10: 45+-2
+tso     donor    49+-1     41      55      48      52      50                51   59   60   27
+tyr     own      52+-1     54      43      46      57      59                53   68   62   25
+        beasts       from minute 10: 63+-2
+        swarm        from minute 10: 51+-2
+        synapse      from minute 10: 48+-2
+tyr     donor    48+-1     53      39      43      40      66                49   64   58   22
+vot     own      54+-1     65      69      53      45      40                60   67   62   28
+        hearthguard  from minute 10: 39+-2
+        hekaton      from minute 10: 43+-2
+        firebase     from minute 10: 56+-2
 vot     donor    49+-1     45      51      55      45      48                52   59   57   27
-wea     own      53+-1     65      72      58      38      33                53   67   57   36
-        butchers     from minute 10: 38+-2
-        engines      from minute 10: 51+-2
-        riders       from minute 10: 40+-2
-wea     donor    44+-1     33      54      51      39      44                44   57   49   26
-spm     stock    46+-1     38      60      54      35      44               nan   60   56   23
-ork     stock    33+-1     49      28      26      28      34                38  nan   47   14
-adm     stock    39+-1     24      16      40      60      56                43   54  nan   21
-nec     stock    82+-1     89      96      81      78      66                80   88   78  nan
+wea     own      57+-1     71      83      60      39      31                58   70   59   41
+        butchers     from minute 10: 37+-2
+        engines      from minute 10: 46+-2
+        riders       from minute 10: 47+-2
+wea     donor    44+-1     34      54      52      38      44                45   57   50   26
+spm     stock    46+-1     37      60      54      35      44               nan   61   55   22
+ork     stock    33+-1     48      29      26      27      35                38  nan   48   14
+adm     stock    39+-1     24      15      40      60      55                42   54  nan   21
+nec     stock    82+-1     89      95      81      78      66                80   87   79  nan
