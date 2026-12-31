@@ -250,7 +250,9 @@ def books(E, cards, packs=None, plans="own"):
         o, ids, rating = [], {}, {}
         for x in d["options"]:
             if not x["building"].startswith(f"bdg_{p.id}_"): continue
-            u = stock[x["unit"]]; du = u["donor"]; b = x["building"].replace(f"_{p.id}_", f"_{p.donor}_", 1); like = next((q["like"] for q in p.offers if q["unit"] in (x["unit"], du)), du)
+            u = stock[x["unit"]]; du = u["donor"]
+            if du in p.gone: continue                                         # no longer sold (units.json "dropUnits")
+            b = x["building"].replace(f"_{p.id}_", f"_{p.donor}_", 1); like = next((q["like"] for q in p.offers if q["unit"] in (x["unit"], du)), du)
             o.append((b, x["unit"], {{"Requisition": "req", "Power": "power", "Dominion": "dominion"}.get(k, k): v for k, v in x["cost"].items()}, x["time"], du if any(q["unit"] == du for q in E["structures"].get(b, {}).get("sells", [])) else like))
             if x["unit"] not in p.extra: ids[du] = x["unit"]
             q = E["units"].get(du); s = p.extra.get(x["unit"]) or p.spec(du)[1]

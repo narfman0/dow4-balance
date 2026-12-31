@@ -11,7 +11,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FROZEN = ROOT + "/data/fights/packs"
 WORD = {"SpaceMarine": "spm", "Ork": "ork", "AdeptusMechanicus": "adm", "Necron": "nec"}
 KEYS = {"units", "stats", "buildings", "upgrades", "use", "extra", "offers", "abilities", "altars"}   # what this file understands of a units.json
-NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "ownUpgrades", "teleporters"}                      # looks and upgrades: nothing the simulator fights with
+NOFIGHT = {"icons", "looks", "drop", "useUpgrades", "leaders", "dropResearch", "dropUnits", "dropAiCompositions", "dropAiUpgrades", "ownUpgrades", "teleporters"}                      # looks and upgrades: nothing the simulator fights with
 OFFICERS = ("unit_imp_commander", "unit_imp_veteran")                    # join a squad instead of fighting as one: left out of armies, like the heroes
 ABILITY = {"like", "give", "take", "by", "cooldown", "duration", "radius", "range", "amount", "period", "charges", "damage", "buff", "with", "stack", "without", "auto", "icon", "calls"}
 STATS = {"squad", "hp", "speed", "damage", "cost", "time", "armor", "ap", "invuln", "concealed", "aoc", "melee", "tag", "stealth", "style", "silent"}
@@ -31,7 +31,7 @@ class Pack:
         self.dir = folder; p = loose(open(folder + "/pack.json").read()); self.id, self.name = p["id"], p["name"]; self.donor = WORD.get(p["donor"]); self.di = p.get("donorInfix") or f"_{self.donor}_"
         u = loose(units if units is not None else open(folder + "/units.json").read()); self.strange = sorted(k for k in u if k not in KEYS and k[0] != "_" and k not in NOFIGHT)
         self.units = {}; self.rules = sorted((u.get("stats") or {}).items(), key=lambda x: -len(x[0]))
-        self.use = {k.lower(): v for k, v in (u.get("use") or {}).items()}; self.extra = u.get("extra") or {}; self.offers = u.get("offers") or []; self.altars = u.get("altars") or {}   # plugin/Native.cs, Altars.cs
+        self.use = {k.lower(): v for k, v in (u.get("use") or {}).items()}; self.extra = u.get("extra") or {}; self.offers = u.get("offers") or []; self.altars = u.get("altars") or {}; self.gone = set(u.get("dropUnits") or [])   # plugin/Native.cs, Altars.cs
         for e in u.get("units") or []: self.units.setdefault(e["donor"], e)
         self.abilities = {k: v for k, v in (u.get("abilities") or {}).items() if k[0] != "_"}      # plugin/Abilities.cs
         for k, e in self.abilities.items():

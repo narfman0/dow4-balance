@@ -60,11 +60,11 @@ tso     own      56+-1     48      62      65      62      44                63 
         cabal        from minute 10: 63+-2
         daemons      from minute 10: 56+-2
 tso     donor    40+-1      8      66      49      43      36                45   42   55   20
-tyr     own      52+-1     44      51      55      48      61                62   57   66   22
-        beasts       from minute 10: 59+-2
-        swarm        from minute 10: 54+-2
-        synapse      from minute 10: 51+-2
-tyr     donor    48+-1     45      43      48      48      59                59   53   64   18
+tyr     own      54+-1     44      51      54      53      70                66   59   70   23
+        beasts       from minute 10: 60+-2
+        swarm        from minute 10: 62+-2
+        synapse      from minute 10: 55+-2
+tyr     donor    46+-1     45      43      47      44      53                58   50   62   16
 vot     own      58+-1     60      56      70      56      46                70   56   79   25
         hearthguard  from minute 10: 53+-2
         hekaton      from minute 10: 56+-2
