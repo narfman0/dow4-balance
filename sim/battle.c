@@ -31,7 +31,7 @@ typedef struct {
     int moving, charging, tgt, expl, bind, nbound, incodi, codisince, active[MEM], down[MEM];
     float ramp; int died, regrow, calm, leap;
     int radium, arc, reveal, vis, killer;
-    float admg, ataken;                                /* what areas of its own side add to the damage it deals and takes */
+    float admg, ataken, soft; int swept;               /* what areas of its own side add to the damage it deals and takes, armour an enemy's area takes away; its next blow all round */
     Wi w[MW];
 } S;
 
@@ -66,7 +66,7 @@ static float hurt(F *f, int a, int v, int m, float dmg, float ap, float sp, int 
     float k = 1, sv = u->save * (1 - CL(sp)), sm = 1;
     if (melee == 1) k = (u->specialist ? 0.7f : 1) * u->meleetaken;
     if (sv > 0) { if (roll) { if (sv > rnd(f)) return 0; } else sm = 1 - sv; }
-    float arm = u->armor - (s->radium > f->t ? 1 : 0) - (s->arc > f->t ? 5 : 0);
+    float arm = u->armor - s->soft - (s->radium > f->t ? 1 : 0) - (s->arc > f->t ? 5 : 0);
     float red = CL(MAX(0, arm - MAX(0, ap)) * 0.08f);
     k *= MIN(sm, 1 - red) * u->incoming * (1 + s->ataken) * (s->vis < 3 ? 1 + u->hidmod : 1);
     float d = dmg * MAX(k, 0.1f), got = 0, lim = 0;
@@ -462,11 +462,12 @@ static void vision(F *f) {
 
 /* areas that strengthen their own side: one kind counts once (the strongest) unless it adds up */
 static void auras(F *f) {
-    for (int a = 0; a < f->n; a++) f->s[a].admg = f->s[a].ataken = 0;
+    for (int a = 0; a < f->n; a++) f->s[a].admg = f->s[a].ataken = f->s[a].soft = 0;
     for (int b = 0; b < f->n; b++) {
         const S *o = &f->s[b]; const U *u = o->u; if (o->n < 1 || u->aura <= 0) continue;
         for (int a = 0; a < f->n; a++) {
-            S *s = &f->s[a]; if (s->side != o->side || s->n < 1 || hypotf(s->x - o->x, s->y - o->y) > u->aura) continue;
+            S *s = &f->s[a]; if (s->n < 1 || hypotf(s->x - o->x, s->y - o->y) > u->aura + (s->side != o->side ? s->R : 0)) continue;
+            if (s->side != o->side) { s->soft = MAX(s->soft, u->aurasoft); continue; }
             if (u->aurasum) { s->admg += u->auradmg; s->ataken += u->aurataken; }
             else { s->admg = MAX(s->admg, u->auradmg); s->ataken = MIN(s->ataken, u->aurataken); }
         }
@@ -493,6 +494,7 @@ static float fight(const U *us, const W *ws, const G *g, const int *k, int na, i
         for (int i = 0; i < f->n; i++) { int a = f->t & 1 ? i : f->n - 1 - i; if (f->s[a].n > 0) attack(f, a); }
         for (int i = 0; i < f->ne;) if (f->e[i].t <= f->t) { Ev e = f->e[i]; f->e[i] = f->e[--f->ne]; explode(f, &e); } else i++;
         for (int a = 0; a < f->n; a++) { S *s = &f->s[a]; if (s->n > 0 && s->u->drain > 0 && f->t % 80 == 0) for (int v = 0; v < f->n; v++) { S *t = &f->s[v]; if (t->side != s->side && t->n > 0 && t->u->mechanical && hypotf(t->x - s->x, t->y - s->y) <= 40) s->hp = MIN(s->max, s->hp + 0.5f * hurt(f, a, v, -1, s->u->drain, 10, 0, 2, 0)); } }
+        for (int a = 0; a < f->n; a++) { S *s = &f->s[a]; if (s->n > 0 && s->u->sweep[0] > 0 && s->incodi && f->t >= s->swept) { s->swept = f->t + (int)(s->u->sweepevery * 16); push(f, a, -1, -1, s->x, s->y, s->u->sweep, f->t + 1); } }
         deaths(f); mend(f);
         int l[2] = {0, 0}; for (int a = 0; a < f->n; a++) if (f->s[a].n > 0) l[f->s[a].side]++;
         if (!l[0] || !l[1]) break;

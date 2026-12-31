@@ -23,8 +23,8 @@ WF = [(x, 1) for x in ("type main en dps damage ap savepen rmin rmax hashit hitd
       "arad acone ablast aap asp proj speed0 speed1 flight hitmax hitprec missmin missmax debuff debufft reveal reaction single mask own").split()] + \
      [("eff", 10), ("aeff", 10), ("hit", 3), ("btype", NB), ("bmin", NB), ("bmax", NB), ("bars", NB), ("ex", 17)]
 UF = [(x, 1) for x in ("n nw w0 hp armor save first tag size style specialist vehicle resist codi range rel melee vision run charge chargeadd chargemax chargerange meleeattack combat shootcharge "
-      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical regrow repair repairt calmheal aura auradmg aurataken aurasum leap noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
-     [("rad", MEM), ("spc", MEM), ("mass", MEM), ("order", MEM), ("stumble", MEM), ("react", MEM), ("xp", 10), ("lhp", 10), ("ldmg", 10), ("dex", 17)]
+      "pool aocloss aockill lcharge incoming meleetaken hidden conceal hidmod drain mechanical regrow repair repairt calmheal aura auradmg aurataken aurasoft aurasum sweepevery leap noreact turnprop turnflat turnmax acc dec v0 vmax").split()] + \
+     [("rad", MEM), ("spc", MEM), ("mass", MEM), ("order", MEM), ("stumble", MEM), ("react", MEM), ("xp", 10), ("lhp", 10), ("ldmg", 10), ("dex", 17), ("sweep", 17)]
 GF = [(k, 1) for k in G]
 TAGS = "None LightInfantry Infantry HeavyInfantry LightVehicle Vehicle HeavyVehicle Monster Hero Structure".split()
 STATE = dict(Standing=1, Moving=2, CombatDirector=4, Charging=8, Deployed=16, All=31)
@@ -100,6 +100,7 @@ class Sim:
         for x in b["Buffs"]:
             k = left.pop(x.get("Stat"), None)
             if k: r[k] = (e.get("buff") or {}).get(x["Stat"], x["RelativeModifier"])
+            elif x.get("Stat") == "Armor" and x.get("AbsoluteModifier", 0) < 0: r["aurasoft"] = -x["AbsoluteModifier"]      # on the enemy (Creeping Rot)
             elif x.get("Stat"): print(f"{e['id']}: the simulator does not know {x['Stat']} in an area: left out", file=sys.stderr)
         r["aura"] = radius; r["aurasum"] = e.get("stack", True)
 
@@ -151,6 +152,8 @@ class Sim:
             if q["AidBehaviour"] == "SpawnModels": r["regrow"] = q["SpawnInterval"]
             elif q["AidBehaviour"] == "RestoreHealth" and q["AidPeriod"] > 0: r["repair"] = q["AidAmount"] or q["ModelBasedAidPercentage"]; r["repairt"] = q["AidPeriod"]
         for e in (pack or {}).get("Given") or []: self.give(r, e)
+        z = (pack or {}).get("Sweep")                                # an avatar's blows (plugin/Giants.cs); the ground he leaves behind is not counted
+        if z: r["sweep"] = [z["radius"], 0, z["damage"], z.get("ap", 0), 0, 0, 1] + [1] * 3 + [z.get("heavy", 1)] * 6 + [z.get("buildings", 1)]; r["sweepevery"] = z.get("every", 1.5)
         r["leap"] = max([self.d["abilities"][x].get("JumpRange", 0) for x in u.get("StartAbilities") or {} if self.d["abilities"].get(x, {}).get("SelfDestructOnCharge")] or [0])
         r["hidden"] = c["InvisibleRange"]; r["conceal"] = c["ConcealedRange"]; r["hidmod"] = c["ConcealedIncomingDamageModifier"]; r["noreact"] = u["ReactionImmunity"]
         for k, (m, name, _) in enumerate(M):
