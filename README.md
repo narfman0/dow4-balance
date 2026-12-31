@@ -15,6 +15,7 @@ against each other, measured, and the tools that measure it.
 | Death Guard | **+8** | +11 | +4 | +6 (±9) | +6 | 39 |
 | Chaos Space Marines (30 December) | **+4** | +5 | +4 | +10 (±8), old numbers | +12 | 41 |
 | Emperor's Children (30 December) | **+3** | +3 | +2 | +4 (±8), old numbers | +2 | 44 |
+| Inquisition (30 December) | **+3** | +5 | +1 | -7 (±6), old numbers | -10 | 96 |
 | Adeptus Custodes | **+4** | +5 | +4 | +5 (±6) | +5 | 96 |
 | Thousand Sons | **+4** | +4 | +4 | +4 (±10) | +3 | 34 |
 | *Space Marines (stock)* | *+3* | *+3* | *+3* | *0, the yardstick* | | |
@@ -24,7 +25,6 @@ against each other, measured, and the tools that measure it.
 | *Orks (stock)* | *+2* | *+2* | *+2* | *0, the yardstick* | | |
 | World Eaters (30 December) | **+0** | +1 | -0 | +14 (±8), old numbers | +15 | 40 |
 | *Adeptus Mechanicus (stock)* | *-0* | *-1* | *+0* | *0, the yardstick* | | |
-| Inquisition | **-1** | +1 | -2 | -7 (±6) | -10 | 96 |
 | Dark Eldar | **-1** | -0 | -2 | -6 (±6) | -5 | 96 |
 | Imperial Guard | **-2** | -2 | -2 | | | |
 | *Necrons (stock)* | *-5* | *-4* | *-6* | *0, the yardstick* | | |
@@ -35,7 +35,7 @@ How to read it:
   5 points: fighting the *same* armies, the simulator lands within 2 points of the real result (all 13 inside the real fights' range).
 - Compare with the stock rows, not with zero: the simulator puts the Space Marines at +3 and the Necrons, which it underrates, at -5.
   Differences under about 5 points mean nothing.
-- So nothing is far off. Sisters, Tyranids and Death Guard are the ones to look at for being too strong, Dark Eldar and Inquisition for
+- So nothing is far off. Sisters, Tyranids and Death Guard are the ones to look at for being too strong, Dark Eldar for
   being too weak; in the real fights also World Eaters (too strong, with the old numbers:
   their prices went up on 30 December).
 - "Same money" takes the stock four as level with each other (`data/rates.json`), because their economies differ.
