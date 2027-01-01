@@ -38,7 +38,7 @@ class Pack:
             bad = [x for x in e if x not in ABILITY and x[0] != "_"]
             if bad: print(f"{self.id}: abilities {k}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
         for where, e in [(e["id"], e) for e in self.units.values()] + self.rules + list(self.use.items()) + list(self.extra.items()):
-            bad = [k for k in e if k not in STATS | {"id", "donor", "card", "cardFrom", "model", "transport", "boards", "upkeep", "population", "spacing", "equipment", "limit", "sweep", "fall"} and k[0] != "_"]
+            bad = [k for k in e if k not in STATS | {"id", "donor", "card", "cardFrom", "model", "transport", "boards", "upkeep", "population", "spacing", "equipment", "bought", "limit", "sweep", "fall"} and k[0] != "_"]
             if bad: print(f"{self.id}: {where}: the simulator does not know {', '.join(bad)}: left out", file=sys.stderr)
 
     def spec(self, donor):
