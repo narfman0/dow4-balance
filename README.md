@@ -20,6 +20,7 @@ against each other, measured, and the tools that measure it.
 | Tyranids (31 December, two units fewer) | **+3** | +1 | +4 | +16 (±9), old numbers | +17 | 40 |
 | *Space Marines (stock)* | *+3* | *+3* | *+3* | *0, the yardstick* | | |
 | Eldar (30 December) | **+3** | +2 | +4 | +9 (±8), old numbers | +7 | 45 |
+| Genestealer Cults (2 January, new) | **+2** | +4 | +1 | | | |
 | Chaos Daemons | **+3** | +4 | +1 | +3 (±10) | +4 | 38 |
 | Tau Empire | **+2** | +4 | +1 | -3 (±8) | -4 | 46 |
 | *Orks (stock)* | *+2* | *+2* | *+2* | *0, the yardstick* | | |
